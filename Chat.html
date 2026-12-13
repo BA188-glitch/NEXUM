@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversas | Nexum</title>
+  <link rel="stylesheet" href="chat.css">
+  <script type="module" src="chat.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="index.html">nexum.</a><a href="index.html">Voltar ao início</a></header>
+  <main>
+    <div class="intro"><span>NINGUÉM APRENDE SOZINHO</span><h1>Uma conversa abre caminhos.</h1><p>Converse sobre sua mentoria e compartilhe o link do Google Meet.</p></div>
+    <p id="status" role="status" aria-live="polite">Carregando…</p>
+    <section id="auth-panel" hidden aria-labelledby="auth-title">
+      <h2 id="auth-title">Entre para conversar</h2>
+      <p>Use sua conta do chat. Se ainda não tem uma, crie abaixo.</p>
+      <form id="auth-form">
+        <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">Senha (mínimo de 8 caracteres)</label><input id="password" type="password" minlength="8" autocomplete="current-password" required>
+        <div class="actions"><button id="sign-in" type="submit">Entrar</button><button id="sign-up" type="button" class="secondary">Criar conta</button></div>
+      </form>
+    </section>
+    <section id="chat-panel" hidden aria-label="Suas conversas">
+      <div class="account"><span id="account-email"></span><button id="sign-out" class="secondary" type="button">Sair</button></div>
+      <div class="workspace">
+        <aside>
+          <h2>Conversas</h2>
+          <form id="new-conversation"><label for="recipient">E-mail do aluno ou mentor</label><input id="recipient" type="email" required placeholder="pessoa@exemplo.com"><button type="submit">Iniciar conversa</button></form>
+          <p class="hint">A outra pessoa precisa ter uma conta confirmada neste chat.</p>
+          <div id="conversation-list"></div>
+        </aside>
+        <section class="conversation" aria-labelledby="conversation-title">
+          <h2 id="conversation-title">Escolha uma conversa</h2>
+          <p class="hint" id="conversation-detail">Inicie pelo e-mail de quem vai participar da mentoria.</p>
+          <div id="messages" role="log" aria-label="Mensagens" aria-live="polite"></div>
+          <form id="message-form"><label for="message">Sua mensagem ou link do Meet</label><textarea id="message" rows="3" maxlength="2000" required disabled placeholder="Escreva aqui…"></textarea><button id="send" type="submit" disabled>Enviar mensagem</button></form>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
