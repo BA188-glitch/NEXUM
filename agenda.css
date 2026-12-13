@@ -1,0 +1,275 @@
+
+:root {
+    --vinho: #591D3B;
+    --creme: #FBF4E9;
+    --rosa: #EBCED8;
+    --amarelo: #F8B832;
+    --escuro: #1A0A12;
+    --borda: #591d3b26;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--escuro);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--vinho);
+    text-underline-offset: 4px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--vinho);
+    outline-offset: 5px;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+    width: min(1200px, calc(100% - 64px));
+    margin: auto;
+    min-height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.logo span {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+}
+
+.menu-principal,
+.menu-acesso {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.menu-principal a {
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.menu-principal a:hover {
+    text-decoration: underline;
+}
+
+.menu-acesso {
+    gap: 10px;
+}
+
+/* Botões */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: 600 13px/1.4 Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.vinho {
+    background: var(--vinho);
+    color: var(--creme);
+}
+
+.vinho:hover {
+    background: #3f1429;
+}
+
+.amarelo {
+    background: var(--amarelo);
+    color: var(--escuro);
+}
+
+.contorno {
+    border-color: var(--vinho);
+    color: var(--vinho);
+    background: transparent;
+}
+
+.contorno:hover {
+    background: #591d3b09;
+}
+
+/* Página de contato */
+
+.secao {
+    width: min(1200px, calc(100% - 64px));
+    margin: auto;
+    padding: 56px 0;
+}
+
+.contato h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    line-height: 1.2;
+    color: var(--vinho);
+    margin-bottom: 12px;
+    letter-spacing: -.8px;
+}
+
+.contato > p {
+    color: #705a65;
+    max-width: 70ch;
+}
+
+.contato form {
+    max-width: 620px;
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.campo {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: white;
+    color: var(--escuro);
+    font: inherit;
+}
+
+.campo input {
+    min-height: 46px;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.contato button {
+    justify-self: start;
+}
+
+/* Rodapé */
+
+.rodape {
+    border-top: 1px solid var(--borda);
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+    color: #705a65;
+}
+
+.rodape nav {
+    display: flex;
+    gap: 24px;
+}
+
+/* Responsividade */
+
+@media(max-width: 900px) {
+    .cabecalho {
+        flex-wrap: wrap;
+        padding: 20px 0;
+        gap: 18px;
+    }
+
+    .menu-principal {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .cabecalho,
+    .secao {
+        width: calc(100% - 40px);
+    }
+
+    .logo span {
+        font-size: 22px;
+    }
+
+    .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .menu-acesso .botao {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .menu-principal {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .menu-principal a {
+        font-size: 12px;
+    }
+
+    .secao {
+        padding: 40px 0;
+    }
+
+    .contato h1 {
+        font-size: 34px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        padding: 24px 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .botao {
+        transition: none;
+    }
+}
