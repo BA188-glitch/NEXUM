@@ -8,7 +8,13 @@ let selection = 0;
 let syncing = false;
 let refreshPending = false;
 const status = (message) => { $('status').textContent = message; };
-const fail = (error) => status(error?.message || 'Não foi possível concluir. Tente novamente.');
+const fail = (error) => {
+  if (error?.code === 'PGRST205' || error?.code === '42P01') {
+    status('As conversas estão indisponíveis: falta configurar as tabelas do chat no Supabase.');
+    return;
+  }
+  status(error?.message || 'Não foi possível concluir. Tente novamente.');
+};
 
 function renderMessage(message) {
   const bubble = document.createElement('article');
@@ -97,7 +103,7 @@ async function showSession(session) {
     $('messages').replaceChildren(); $('conversation-list').replaceChildren();
     $('message-form').reset(); $('message').disabled = true; $('send').disabled = true;
     $('conversation-title').textContent = 'Escolha uma conversa';
-    status('Entre ou crie uma conta para começar.');
+    status('Entre na Nexum para acessar suas conversas.');
     return;
   }
   $('account-email').textContent = user.email;
@@ -105,26 +111,6 @@ async function showSession(session) {
   await loadConversations();
 }
 
-$('auth-form').addEventListener('submit', async (event) => {
-  event.preventDefault(); $('sign-in').disabled = true;
-  try {
-    const { error } = await supabase.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-    if (error) throw error;
-    $('password').value = '';
-  } catch (error) { fail(error); }
-  finally { $('sign-in').disabled = false; }
-});
-$('sign-up').addEventListener('click', async () => {
-  if (!$('auth-form').reportValidity()) return;
-  $('sign-up').disabled = true;
-  try {
-    const { data, error } = await supabase.auth.signUp({ email: $('email').value.trim(), password: $('password').value });
-    if (error) throw error;
-    $('password').value = '';
-    status(data.session ? 'Conta conectada.' : 'Confira seu e-mail para confirmar o cadastro. Depois volte e entre.');
-  } catch (error) { fail(error); }
-  finally { $('sign-up').disabled = false; }
-});
 $('sign-out').addEventListener('click', async () => {
   const { error } = await supabase.auth.signOut(); if (error) fail(error);
 });
@@ -161,7 +147,7 @@ try {
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
   await showSession(data.session);
-} catch (error) { $('auth-panel').hidden = false; fail(error); }
+} catch (error) { fail(error); }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && user) { void loadConversations().catch(fail); void refreshMessages(); }
 });

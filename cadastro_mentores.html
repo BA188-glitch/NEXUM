@@ -26,7 +26,7 @@
                 <p>Ajude estudantes do ensino médio, compartilhe conhecimento e acumule horas complementares certificadas.</p>
             </header>
 
-            <form id="form-cadastro-mentor">
+            <form id="form-cadastro-mentor" method="post">
                 
                 
                 <fieldset class="grupo-campos">
@@ -51,11 +51,11 @@
                     <div class="campo-duplo">
                         <div class="campo">
                             <label for="senha-mentor">Senha *</label>
-                            <input type="password" id="senha-mentor" name="senha" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                            <input type="password" id="senha-mentor" placeholder="Mínimo 8 caracteres" minlength="8" required>
                         </div>
                         <div class="campo">
                             <label for="confirmar-senha-mentor">Confirmar Senha *</label>
-                            <input type="password" id="confirmar-senha-mentor" name="confirmarSenha" placeholder="Repita sua senha" minlength="8" required>
+                            <input type="password" id="confirmar-senha-mentor" placeholder="Repita sua senha" minlength="8" required>
                         </div>
                     </div>
 
@@ -168,8 +168,8 @@
                     </label>
                 </div>
 
-                <button type="submit" class="btn-cadastrar">Finalizar Cadastro de Mentor</button>
-            </form>
+                <button type="submit" class="btn-cadastrar" disabled>Finalizar Cadastro de Mentor</button>
+            <p id="cadastro-auth-status" role="status" aria-live="polite">Carregando cadastro...</p><noscript>Ative o JavaScript para criar sua conta.</noscript><p>Este formulário cria a conta de acesso. Os demais dados de perfil ainda não são salvos. <a href="entrar.html">Já tenho conta</a>.</p></form>
         </section>
 
         <aside class="coluna-preview">
@@ -211,6 +211,6 @@
         <button type="button" id="btn-fechar-sucesso">Ir para Painel de Mentores</button>
     </dialog>
 
-    <script src="cadastro-mentores.js"></script>
+    <script type="module" src="./cadastro-auth.js"></script>
 </body>
 </html>

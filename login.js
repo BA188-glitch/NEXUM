@@ -41,8 +41,8 @@ formulario.addEventListener("submit", async (evento) => {
         }
 
         campoSenha.value = "";
-        mensagem.textContent = "Login confirmado. Abrindo o chat...";
-        window.location.assign("./Chat.html");
+        mensagem.textContent = "Login confirmado. Abrindo o início...";
+        window.location.assign("./index.html");
         redirecionando = true;
     } catch {
         mensagem.textContent = "Não foi possível conectar ao serviço de login. Tente novamente.";

@@ -12,11 +12,20 @@
     <header class="cabecalho">
         <a href="index.html" class="logo" aria-label="Nexum, início"><img src="assets/logo nexum.jpeg" alt="" width="44"
                 height="44"><span>nexum</span></a>
-        <nav class="menu-principal" aria-label="Menu principal"><a href="cadastro_mentores.html">Encontrar
-                mentores</a><a href="#como-funciona">Como funciona</a><a href="#sobre-nos">Sobre nós</a></nav>
-        <div class="menu-acesso"><a href="entrar.html" class="botao contorno">Entrar</a><a href="cadastro_alunos.html"
+        <nav class="menu-principal" aria-label="Menu principal">
+            <a href="index.html" aria-current="page">Início</a>
+            <a href="#cursos">Cursos</a>
+            <a href="#mentores">Mentores</a>
+            <a href="Chat.html">Conversas</a>
+            <a href="#como-funciona">Como funciona</a><a href="#sobre-nos">Sobre nós</a></nav>
+        <div class="menu-acesso" id="menu-visitante"><a href="entrar.html" class="botao contorno">Entrar</a><a href="cadastro_alunos.html"
                 class="botao vinho">Cadastrar-se</a></div>
+        <div class="menu-acesso" id="menu-conta" hidden>
+            <span class="saudacao-conta" id="saudacao-conta"></span>
+            <button type="button" id="sair-conta" class="botao contorno">Sair</button>
+        </div>
     </header>
+    <p class="status-conta" id="status-conta" role="status"></p>
     <main>
         <section class="apresentacao" aria-labelledby="titulo-principal">
             <div>
@@ -36,9 +45,10 @@
                 </div><a href="cadastro_mentores.html" class="botao amarelo">Seja mentor</a>
             </div>
         </section>
-        <section class="secao" aria-labelledby="titulo-cursos">
+        <section class="secao" id="cursos" aria-labelledby="titulo-cursos">
             <h2 id="titulo-cursos">Cursos disponíveis</h2>
 
+            <p><a href="Cursos.html">Ver catálogo de cursos</a></p>
             <div class="faixa-cursos" tabindex="0"
                 aria-label="Lista de cursos. Foque ou passe o mouse para pausar.">
                 <div class="trilho-cursos">
@@ -78,6 +88,14 @@
         </div>
     </div>
 </section>
+        <section class="secao divisoria" id="mentores" aria-labelledby="titulo-mentores">
+            <h2 id="titulo-mentores">Mentores</h2>
+            <p>Já tem o e-mail do seu mentor ou aluno? Use Conversas para entrar em contato.</p>
+            <div class="acoes">
+                <a href="Chat.html" class="botao vinho">Abrir conversas</a>
+                <a href="cadastro_mentores.html" class="botao contorno">Quero ser mentor</a>
+            </div>
+        </section>
         <section class="secao divisoria" id="como-funciona" aria-labelledby="titulo-etapas">
             <h2 id="titulo-etapas">Como funciona</h2>
             <p>Seu próximo passo começa com uma conexão.</p>
@@ -101,7 +119,7 @@
             <p>A Nexum aproxima estudantes e mentores voluntários para esclarecer dúvidas, trocar experiências e ampliar
                 o acesso ao conhecimento.</p>
         </section>
-        <section class="secao divisoria feedback" aria-labelledby="titulo-feedback">
+        <section class="secao divisoria feedback" id="enviar-feedback" aria-labelledby="titulo-feedback">
             <h2 id="titulo-feedback">Envie seu feedback</h2>
             <form action="/api/feedback" method="POST"><label for="name">Nome</label><input type="text" id="name"
                     name="name" autocomplete="name" required><label for="email">E-mail</label><input type="email"
@@ -110,11 +128,27 @@
                     class="botao vinho">Enviar feedback</button></form>
         </section>
     </main>
-    <footer class="rodape">
-        <p>Nexum — Ninguém aprende sozinho.</p>
-        <nav aria-label="Links do rodapé"><a href="feedback.html">Feedback</a><a href="contato.html">Contato</a></nav>
+    <footer class="rodape rodape-institucional">
+        <div>
+            <strong>Nexum</strong>
+            <p>Ninguém aprende sozinho.</p>
+        </div>
+        <nav aria-label="Navegação do rodapé">
+            <div>
+                <h2>Conheça</h2>
+                <ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#sobre-nos">Sobre a Nexum</a></li></ul>
+            </div>
+            <div>
+                <h2>Participe</h2>
+                <ul><li><a href="cadastro_alunos.html">Quero aprender</a></li><li><a href="cadastro_mentores.html">Quero ensinar</a></li></ul>
+            </div>
+            <div>
+                <h2>Feedback</h2>
+                <ul><li><a href="#enviar-feedback">Enviar sugestão</a></li><li><a href="feedback.html">Página de feedback</a></li></ul>
+            </div>
+        </nav>
     </footer>
-    <script type="module" src="supabase-client.js"></script>
+    <script type="module" src="./home-session.js"></script>
 </body>
 
 </html>

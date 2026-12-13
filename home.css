@@ -499,3 +499,77 @@ a {
         display: none;
     }
 }
+
+.menu-acesso[hidden] {
+    display: none !important;
+}
+
+.saudacao-conta {
+    min-width: 0;
+    max-width: min(34vw, 22rem);
+    overflow-wrap: anywhere;
+    color: var(--vinho, #591d3b);
+    font-weight: 700;
+}
+
+.status-conta:empty {
+    display: none;
+}
+
+.status-conta {
+    width: min(1120px, calc(100% - 40px));
+    margin: 8px auto;
+    font-size: 13px;
+}
+
+.rodape-institucional {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 34px max(20px, calc((100% - 1120px) / 2));
+    color: #fbf4e9;
+    background: #351326;
+}
+
+.rodape-institucional p {
+    margin: 6px 0 0;
+}
+
+.rodape-institucional nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.rodape-institucional h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.rodape-institucional ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.rodape-institucional a {
+    color: #fbf4e9;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rodape-institucional a:hover {
+    color: #ffe3ac;
+}
+
+@media (max-width: 700px) {
+    .rodape-institucional { grid-template-columns: 1fr; gap: 24px; }
+    .rodape-institucional nav { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+}
+
+@media (max-width: 420px) {
+    .saudacao-conta { max-width: 42vw; font-size: 13px; }
+}
