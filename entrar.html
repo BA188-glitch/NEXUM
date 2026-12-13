@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entrar | NEXUM</title>
     <link rel="stylesheet" href="login.css">
-    <script src="login.js" defer></script>
+    <script type="module" src="./login.js"></script>
 </head>
 <body class="login-page">
     <header class="login-header">
@@ -33,18 +33,18 @@
             <span class="form-eyebrow">BEM-VINDO À NEXUM</span>
             <h2 id="titulo-login">Entrar</h2>
             <p class="descricao">Acesse sua conta para continuar aprendendo com nossos mentores voluntários.</p>
-            <form id="form-login">
-                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="username" placeholder="Digite seu e-mail" required></div>
+            <form id="form-login" method="post">
+                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" autocomplete="username" placeholder="Digite seu e-mail" required></div>
                 <div class="campo">
                     <label for="senha">Senha</label>
                     <div class="campo-senha">
-                        <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Digite sua senha" required>
+                        <input type="password" id="senha" autocomplete="current-password" placeholder="Digite sua senha" required>
                         <button type="button" id="mostrar-senha" aria-label="Mostrar senha" aria-controls="senha" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="risco-olho" d="M3 3L21 21" style="display:none"/></svg></button>
                     </div>
                 </div>
                 <button class="recuperar" type="button" id="recuperar-senha">Esqueceu sua senha?</button>
-                <button type="submit" class="botao-entrar">Entrar <span aria-hidden="true">→</span></button>
-                <p id="login-status" role="status" aria-live="polite"></p>
+                <button type="submit" class="botao-entrar" disabled>Entrar <span aria-hidden="true">→</span></button>
+                <p id="login-status" role="status" aria-live="polite">Carregando o login…</p><noscript>Ative o JavaScript para entrar com segurança.</noscript>
             </form>
             <p class="criar-conta">Não tem uma conta? <a href="cadastro_alunos.html">Cadastre-se</a></p>
             <div class="mentor-invite"><span>Seu conhecimento faz a diferença.</span><a href="cadastro_mentores.html">Quero ser mentor <span aria-hidden="true">↗</span></a></div>
