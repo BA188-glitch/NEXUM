@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXUM | Contato</title>
+
+    <link rel="stylesheet" href="contato.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo" aria-label="Nexum, início">
+            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44">
+            <span>nexum</span>
+        </a>
+
+        <nav class="menu-principal" aria-label="Menu principal">
+            <a href="cadastro_mentores.html">Encontrar mentores</a>
+            <a href="index.html#como-funciona">Como funciona</a>
+            <a href="index.html#sobre-nos">Sobre nós</a>
+        </nav>
+
+        <div class="menu-acesso">
+            <a href="entrar.html" class="botao contorno">Entrar</a>
+            <a href="cadastro_alunos.html" class="botao vinho">Cadastrar-se</a>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="secao contato" aria-labelledby="titulo-contato">
+
+            <h1 id="titulo-contato">Entre em contato</h1>
+
+            <p>
+                Tem alguma dúvida, sugestão ou precisa de ajuda?
+                Envie uma mensagem para a equipe Nexum.
+            </p>
+
+            <form action="/api/contato" method="POST">
+
+                <div class="campo">
+                    <label for="name">Nome</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Seu nome"
+                        autocomplete="name"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Seu e-mail"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="subject">Assunto</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Assunto da mensagem"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="message">Mensagem</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        minlength="10"
+                        maxlength="2000"
+                        placeholder="Escreva sua mensagem..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="botao vinho">
+                    Enviar mensagem
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <p>Nexum — Ninguém aprende sozinho.</p>
+
+        <nav aria-label="Links do rodapé">
+            <a href="feedback.html">Feedback</a>
+            <a href="contato.html" aria-current="page">Contato</a>
+        </nav>
+
+    </footer>
+
+</body>
+
+</html>
