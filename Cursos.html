@@ -1,46 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUM | Cursos </title>
+    <title>Cursos disponíveis | Nexum</title>
+    <meta name="description" content="Explore as disciplinas do catálogo da Nexum e saiba como conversar com um mentor.">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="cursos.css">
 </head>
 <body>
-    <h1>Seja bem-vindo(a) à NEXUM!</h1>
-    <h2>Cursos Disponíveis | Escolha os cursos que deseja estudar:</h2>
+    <header class="cabecalho catalogo-cabecalho">
+        <a class="logo" href="index.html" aria-label="Nexum, início">
+            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span>
+        </a>
+        <nav class="menu-principal" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="Cursos.html" aria-current="page">Cursos</a>
+            <a href="index.html#mentores">Mentores</a>
+            <a href="Chat.html">Conversas</a>
+        </nav>
+    </header>
+
+    <main class="catalogo" id="catalogo">
+        <section class="catalogo-abertura" aria-labelledby="catalogo-titulo">
+            <p class="catalogo-selo">NEXUM / CATÁLOGO</p>
+            <h1 id="catalogo-titulo">Cursos disponíveis</h1>
+            <p>Explore as 14 disciplinas por área de interesse. Quando quiser tirar uma dúvida, veja como conversar com um mentor.</p>
+            <nav aria-label="Áreas do catálogo" class="catalogo-areas">
+                <a href="#exatas">Exatas e tecnologia</a>
+                <a href="#natureza">Ciências da natureza</a>
+                <a href="#linguagens">Linguagens e artes</a>
+                <a href="#humanas">Ciências humanas</a>
+            </nav>
+        </section>
+
+        <section class="catalogo-area" id="exatas" aria-labelledby="exatas-titulo">
+            <div class="catalogo-area-titulo">
+                <span aria-hidden="true">01</span>
+                <h2 id="exatas-titulo">Exatas e tecnologia</h2>
+            </div>
+            <ul class="catalogo-grade">
+                <li><h3>Matemática</h3><p>Álgebra, geometria e resolução de problemas.</p></li>
+                <li><h3>Física</h3><p>Movimento, energia e fenômenos do cotidiano.</p></li>
+                <li><h3>Programação</h3><p>Lógica, algoritmos e primeiros projetos.</p></li>
+            </ul>
+        </section>
+
+        <section class="catalogo-area" id="natureza" aria-labelledby="natureza-titulo">
+            <div class="catalogo-area-titulo">
+                <span aria-hidden="true">02</span>
+                <h2 id="natureza-titulo">Ciências da natureza</h2>
+            </div>
+            <ul class="catalogo-grade">
+                <li><h3>Química</h3><p>Matéria, ligações e reações químicas.</p></li>
+                <li><h3>Biologia</h3><p>Células, genética e vida nos ecossistemas.</p></li>
+            </ul>
+        </section>
+
+        <section class="catalogo-area" id="linguagens" aria-labelledby="linguagens-titulo">
+            <div class="catalogo-area-titulo">
+                <span aria-hidden="true">03</span>
+                <h2 id="linguagens-titulo">Linguagens e artes</h2>
+            </div>
+            <ul class="catalogo-grade">
+                <li><h3>Português</h3><p>Interpretação de textos, gramática e uso da língua.</p></li>
+                <li><h3>Redação</h3><p>Estrutura do texto e construção de argumentos.</p></li>
+                <li><h3>Inglês</h3><p>Vocabulário, leitura e conversação.</p></li>
+                <li><h3>Espanhol</h3><p>Expressões do dia a dia e compreensão de textos.</p></li>
+                <li><h3>Artes</h3><p>Linguagens artísticas e leitura de imagens.</p></li>
+            </ul>
+        </section>
+
+        <section class="catalogo-area" id="humanas" aria-labelledby="humanas-titulo">
+            <div class="catalogo-area-titulo">
+                <span aria-hidden="true">04</span>
+                <h2 id="humanas-titulo">Ciências humanas</h2>
+            </div>
+            <ul class="catalogo-grade">
+                <li><h3>História</h3><p>Acontecimentos e transformações ao longo do tempo.</p></li>
+                <li><h3>Geografia</h3><p>Território, sociedade e meio ambiente.</p></li>
+                <li><h3>Filosofia</h3><p>Ideias, ética e fundamentos da argumentação.</p></li>
+                <li><h3>Sociologia</h3><p>Cultura, relações sociais e cidadania.</p></li>
+            </ul>
+        </section>
+
+        <section class="catalogo-proximo" aria-labelledby="catalogo-proximo-titulo">
+            <div>
+                <h2 id="catalogo-proximo-titulo">Já sabe o que quer estudar?</h2>
+                <p>Veja na seção Mentores como entrar em contato pelo chat se você já tem o e-mail da pessoa.</p>
+            </div>
+            <a class="botao amarelo" href="index.html#mentores">Conhecer a seção Mentores</a>
+        </section>
+    </main>
+
+    <footer class="catalogo-rodape">
+        <a href="index.html">Voltar ao início</a>
+        <a href="#catalogo">Voltar ao topo do catálogo</a>
+    </footer>
 </body>
 </html>
-
-<div class="grid-checkboxes">
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Matemática">
-                                <span>Matemática</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Física">
-                                <span>Física</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Química">
-                                <span>Química</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Biologia">
-                                <span>Biologia</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Redação">
-                                <span>Redação</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Português">
-                                <span>Português</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="História">
-                                <span>História</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Programação">
-                                <span>Programação</span>
-                            </label>

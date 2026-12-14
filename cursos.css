@@ -1,0 +1,137 @@
+.catalogo {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 12px 0 44px;
+}
+
+.catalogo-cabecalho [aria-current="page"] {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.catalogo-abertura {
+    padding: clamp(24px, 5vw, 58px);
+    border-radius: 24px;
+    background: var(--vinho);
+    color: var(--creme);
+}
+
+.catalogo-selo {
+    color: #ffd676;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.catalogo-abertura h1 {
+    margin: .22em 0 .35em;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.catalogo-abertura > p:not(.catalogo-selo) {
+    max-width: 58ch;
+}
+
+.catalogo-areas,
+.catalogo-rodape {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.catalogo-areas {
+    margin-top: 24px;
+}
+
+.catalogo-areas a {
+    padding: 8px 13px;
+    border: 1px solid #fbf4e988;
+    border-radius: 999px;
+    color: inherit;
+    font-weight: 700;
+    font-size: .85rem;
+    text-decoration: none;
+}
+
+.catalogo-areas a:hover {
+    background: #ffffff20;
+}
+
+.catalogo-abertura :focus-visible,
+.catalogo-proximo :focus-visible {
+    outline-color: #ffd676;
+}
+
+.catalogo-area {
+    padding-top: 32px;
+    scroll-margin-top: 8px;
+}
+
+.catalogo-area-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--vinho);
+}
+
+.catalogo-area-titulo span {
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.catalogo-area-titulo h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.catalogo-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.catalogo-grade li {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: #fffaf4;
+}
+
+.catalogo-grade h3 {
+    color: var(--vinho);
+    font-size: 1.05rem;
+}
+
+.catalogo-grade p {
+    margin-top: 3px;
+    font-size: .9rem;
+}
+
+.catalogo-proximo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 34px;
+    padding: clamp(20px, 4vw, 34px);
+    border-radius: 18px;
+    background: #351326;
+    color: var(--creme);
+}
+
+.catalogo-proximo p {
+    max-width: 60ch;
+}
+
+.catalogo-rodape {
+    justify-content: space-between;
+    padding: 18px max(20px, calc((100% - 1100px) / 2));
+    border-top: 1px solid var(--borda);
+}
