@@ -20,15 +20,33 @@
       <div class="workspace">
         <aside>
           <h2>Conversas</h2>
-          <form id="new-conversation"><label for="recipient">E-mail do aluno ou mentor</label><input id="recipient" type="email" required placeholder="pessoa@exemplo.com"><button type="submit">Iniciar conversa</button></form>
-          <p class="hint">A outra pessoa precisa ter uma conta confirmada neste chat.</p>
+          <form id="new-conversation"><label for="recipient">E-mail do aluno ou mentor</label><input id="recipient" type="email" required placeholder="pessoa@exemplo.com"><button type="submit">Enviar convite</button></form>
+          <p class="hint">Para conversar, a outra pessoa precisa ter uma conta confirmada e aceitar seu convite.</p>
+          <button id="refresh-chat" class="secondary" type="button">Atualizar conversas</button>
           <div id="conversation-list"></div>
         </aside>
         <section class="conversation" aria-labelledby="conversation-title">
           <h2 id="conversation-title">Escolha uma conversa</h2>
-          <p class="hint" id="conversation-detail">Inicie pelo e-mail de quem vai participar da mentoria.</p>
+          <p class="hint" id="conversation-detail">Escolha uma conversa ou envie um convite.</p>
           <div id="messages" role="log" aria-label="Mensagens" aria-live="polite"></div>
-          <form id="message-form"><label for="message">Sua mensagem ou link do Meet</label><textarea id="message" rows="3" maxlength="2000" required disabled placeholder="Escreva aqui…"></textarea><button id="send" type="submit" disabled>Enviar mensagem</button></form>
+          <div id="invite-actions" class="chat-actions" hidden>
+            <button id="accept-chat" type="button">Aceitar convite</button>
+            <button id="decline-chat" type="button" class="secondary">Recusar</button>
+          </div>
+          <div id="safety-actions" class="chat-actions" hidden>
+            <button id="block-chat" type="button" class="secondary">Bloquear conversa</button>
+            <button id="report-chat" type="button" class="secondary" aria-controls="report-form">Denunciar</button>
+          </div>
+          <form id="report-form" hidden>
+            <label for="report-reason">Motivo da denúncia</label>
+            <select id="report-reason" required>
+              <option value="">Escolha um motivo</option>
+              <option value="assédio">Assédio</option><option value="spam">Spam</option><option value="outro">Outro</option>
+            </select>
+            <p class="hint">A denúncia é registrada sem copiar o conteúdo da conversa. Não há atendimento em tempo real.</p>
+            <button id="send-report" type="submit">Registrar denúncia</button>
+          </form>
+          <form id="message-form" hidden><label for="message">Sua mensagem ou link do Meet</label><textarea id="message" rows="3" maxlength="2000" required disabled placeholder="Escreva aqui…"></textarea><button id="send" type="submit" disabled>Enviar mensagem</button></form>
         </section>
       </div>
     </section>
