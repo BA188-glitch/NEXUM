@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,9 +12,21 @@
 
 <body>
 
-    <header>
+    <header class="feedback-cabecalho">
+
+        <nav class="feedback-voltar" aria-label="Navegação principal">
+            <a href="index.html">Voltar ao início</a>
+        </nav>
+
+        <a href="index.html" class="logo" aria-label="Nexum, início">
+            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44">
+            <span>nexum</span>
+        </a>
+
         <h1>Central de Feedback</h1>
+
         <p>Sua opinião é importante para melhorarmos nossa plataforma.</p>
+
     </header>
 
     <main>
@@ -22,10 +35,7 @@
 
             <h2>Envie seu feedback</h2>
 
-            <form id="feedback-form"
-                  action="/api/feedback"
-                  method="POST"
-                  enctype="multipart/form-data">
+            <form id="feedback-form" action="/api/feedback" method="POST" enctype="multipart/form-data">
 
                 <!-- Identificação -->
 
@@ -35,23 +45,13 @@
 
                     <div class="form-group">
                         <label for="name">Nome</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Seu nome"
-                            autocomplete="name"
+                        <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name"
                             maxlength="100">
                     </div>
 
                     <div class="form-group">
                         <label for="email">E-mail</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Seu e-mail"
-                            autocomplete="email">
+                        <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email">
                     </div>
 
                 </fieldset>
@@ -115,12 +115,7 @@
 
                     <label for="subject">Assunto</label>
 
-                    <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        maxlength="100"
-                        placeholder="Resuma seu feedback"
+                    <input type="text" id="subject" name="subject" maxlength="100" placeholder="Resuma seu feedback"
                         required>
 
                 </div>
@@ -131,14 +126,8 @@
 
                     <label for="message">Descrição do feedback</label>
 
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="6"
-                        minlength="10"
-                        maxlength="2000"
-                        placeholder="Descreva sua experiência..."
-                        required></textarea>
+                    <textarea id="message" name="message" rows="6" minlength="10" maxlength="2000"
+                        placeholder="Descreva sua experiência..." required></textarea>
 
                 </div>
 
@@ -150,11 +139,7 @@
                         Anexar imagem ou documento (opcional)
                     </label>
 
-                    <input
-                        type="file"
-                        id="attachment"
-                        name="attachment"
-                        accept=".png,.jpg,.jpeg,.pdf">
+                    <input type="file" id="attachment" name="attachment" accept=".png,.jpg,.jpeg,.pdf">
 
                 </div>
 
@@ -163,19 +148,11 @@
                 <div class="form-group">
 
                     <label>
-                        <input
-                            type="checkbox"
-                            name="allow_contact"
-                            value="true">
+                        <input type="checkbox" name="allow_contact" value="true">
 
                         Autorizo o contato para esclarecimentos
                         sobre este feedback.
                     </label>
-
-                    <p>
-                        Consulte nossa
-                        <a href="/privacidade">Política de Privacidade</a>.
-                    </p>
 
                 </div>
 
@@ -195,10 +172,7 @@
 
                 <!-- Retorno do sistema -->
 
-                <div
-                    id="feedback-status"
-                    role="status"
-                    aria-live="polite">
+                <div id="feedback-status" role="status" aria-live="polite">
                 </div>
 
             </form>
@@ -214,4 +188,5 @@
     <script src="feedback.js" defer></script>
 
 </body>
+
 </html>
