@@ -7,6 +7,8 @@
     <meta name="description" content="Conheça o espaço de perfis, biografias e áreas de mentoria da Nexum.">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="mentores.css">
+    <link rel="stylesheet" href="mentorias.css">
+    <script type="module" src="mentorias.js"></script>
 </head>
 <body>
     <header class="cabecalho mentores-cabecalho">
@@ -17,6 +19,7 @@
             <a href="index.html">Início</a>
             <a href="Cursos.html">Cursos</a>
             <a href="mentores.html" aria-current="page">Mentores</a>
+            <a href="mentorias.html">Minhas mentorias</a>
             <a href="Chat.html">Conversas</a>
         </nav>
     </header>
@@ -29,6 +32,14 @@
         </section>
         <section class="mentores-lista" id="perfis" aria-labelledby="perfis-titulo">
             <h2 id="perfis-titulo">Perfis de mentoria</h2>
+            <form class="agenda-fields" id="mentor-search">
+                <label for="mentor-filter-subject">Matéria<select id="mentor-filter-subject"><option value="">Todas as matérias</option></select></label>
+                <label for="mentor-filter-date">Data (opcional)<input id="mentor-filter-date" type="date"></label>
+                <button class="botao vinho" type="submit">Buscar mentores</button>
+            </form>
+            <p class="agenda-status" id="mentor-result-status" role="status">Carregando perfis aprovados...</p>
+            <div class="agenda-cards" id="mentor-results"></div>
+            <div id="mentor-example-profiles" hidden>
             <p class="mentores-aviso">Prévia do diretório: os nomes, as biografias e os retratos abaixo são fictícios. Estes perfis não recebem mensagens.</p>
             <ul class="mentores-grade" role="list">
                 <li>
@@ -101,6 +112,7 @@
                     </article>
                 </li>
             </ul>
+            </div>
         </section>
         <section class="mentores-proximo" aria-labelledby="mentores-proximo-titulo">
             <div>

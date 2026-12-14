@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas mentorias | Nexum</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="mentores.css">
+    <link rel="stylesheet" href="mentorias.css">
+    <script type="module" src="mentorias.js"></script>
+</head>
+<body>
+    <header class="cabecalho mentores-cabecalho">
+        <a class="logo" href="index.html" aria-label="Nexum, início">
+            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span>
+        </a>
+        <nav class="menu-principal" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="Cursos.html">Cursos</a>
+            <a href="mentores.html">Mentores</a>
+            <a href="mentorias.html" aria-current="page">Minhas mentorias</a>
+            <a href="Chat.html">Conversas</a>
+        </nav>
+    </header>
+    <main class="mentores-pagina">
+        <section class="mentores-abertura" aria-labelledby="agenda-title">
+            <p class="mentores-selo">NEXUM / AGENDA</p>
+            <h1 id="agenda-title">Minhas mentorias</h1>
+            <p>Acompanhe os pedidos, veja os horários confirmados e entre na sessão pelo Meet. Todos os horários estão no fuso de Brasília.</p>
+        </section>
+        <p class="agenda-status" id="agenda-status" role="status">Carregando a agenda...</p>
+        <div id="agenda-login" hidden><a class="botao vinho" href="entrar.html">Entrar na Nexum</a></div>
+        <div id="agenda-account" hidden>
+            <section class="agenda-section" id="mentor-availability" aria-labelledby="slots-title" hidden>
+                <h2 id="slots-title">Meus horários disponíveis</h2>
+                <p>Abra horários de 30 minutos para receber pedidos de mentoria.</p>
+                <form class="agenda-fields" id="slot-form">
+                    <label for="slot-start">Data e hora de Brasília<input id="slot-start" type="datetime-local" step="1800" required></label>
+                    <button class="botao vinho" type="submit" data-agenda-action>Disponibilizar horário</button>
+                </form>
+                <ul id="mentor-slots" class="agenda-slots"></ul>
+            </section>
+            <section class="agenda-section" aria-labelledby="bookings-title">
+                <div class="agenda-titlebar">
+                    <h2 id="bookings-title">Pedidos e sessões</h2>
+                    <button class="botao contorno" type="button" id="agenda-refresh">Atualizar agenda</button>
+                </div>
+                <p id="agenda-empty" hidden>Você ainda não tem pedidos. <a href="mentores.html#perfis">Buscar mentores</a>.</p>
+                <div class="agenda-cards" id="agenda-list"></div>
+            </section>
+        </div>
+    </main>
+    <footer class="mentores-rodape"><a href="index.html">Voltar ao início</a></footer>
+</body>
+</html>

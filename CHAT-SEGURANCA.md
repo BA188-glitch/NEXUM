@@ -30,3 +30,10 @@ Faça em um ambiente separado. Use três perfis de navegador ou dispositivos dif
 ## Liberação
 
 A migração desativa a abertura direta usada pelo cliente antigo. Atualize a página do chat e a migração na mesma janela de publicação, depois do teste com contas fictícias; durante a transição, o cliente novo bloqueia o fluxo se a migração não estiver disponível, e o cliente antigo não consegue mais abrir conversas novas após a migração. Não considere o chat pronto para uso real só com o teste local: ainda verifique autenticação, e-mail, tempo real, moderação, privacidade e tratamento de denúncias no ambiente de teste.
+
+## Avisos no chat
+
+- Convites pendentes aparecem no painel e são buscados periodicamente enquanto Conversas está aberta; Atualizar conversas antecipa a consulta.
+- O contador de mensagens novas vale para eventos recebidos nesta aba, não é um recibo de leitura nem sincroniza entre aparelhos.
+- O aviso de sistema é opcional e depende de permissão do navegador, de contexto seguro e de suporte no dispositivo. Só é mostrado em segundo plano com a página aberta e a conta conectada; não é push com o site fechado. O aviso não inclui nomes, e-mails nem o conteúdo das mensagens.
+- Para verificar com duas contas, deixe o chat aberto, aceite a permissão só em uma delas, envie um convite e uma mensagem e confira o contador. Desative a permissão no aplicativo e confirme que o contador continua funcionando sem avisos de sistema.

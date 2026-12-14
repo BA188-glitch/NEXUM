@@ -5,3 +5,7 @@
 #report-form { margin: 8px 0; padding: 12px; border: 1px solid #591d3b26; border-radius: 12px; }
 #report-reason { width:100%; margin-bottom:8px; padding:8px; font:inherit; }
 #refresh-chat { margin-bottom:8px; }
+
+.chat-notices { margin: 0 0 14px; padding: 10px; border: 1px solid #591d3b26; border-radius: 12px; background: #fbf4e9; }
+.chat-notices #chat-notice-count { margin: 0 0 8px; color: #591d3b; font-size: .88rem; font-weight: 700; }
+.chat-notices .hint { margin: 6px 0 0; }

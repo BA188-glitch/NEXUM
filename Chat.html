@@ -20,6 +20,11 @@
       <div class="workspace">
         <aside>
           <h2>Conversas</h2>
+          <section class="chat-notices" aria-label="Avisos do chat">
+            <p id="chat-notice-count" role="status" aria-live="polite"></p>
+            <button id="enable-chat-notices" class="secondary" type="button" aria-describedby="chat-notice-permission">Ativar avisos do navegador</button>
+            <p id="chat-notice-permission" class="hint" role="status"></p>
+          </section>
           <form id="new-conversation"><label for="recipient">E-mail do aluno ou mentor</label><input id="recipient" type="email" required placeholder="pessoa@exemplo.com"><button type="submit">Enviar convite</button></form>
           <p class="hint">Para conversar, a outra pessoa precisa ter uma conta confirmada e aceitar seu convite.</p>
           <button id="refresh-chat" class="secondary" type="button">Atualizar conversas</button>
