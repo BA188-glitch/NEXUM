@@ -49,6 +49,8 @@
 .recuperar { display: block; margin: -4px 0 24px auto; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .botao-entrar { width: 100%; display: flex; justify-content: space-between; align-items: center; transition: background .2s, box-shadow .2s; }
 .botao-entrar:hover { box-shadow: 0 6px 16px #591d3b20; }
+.reenviar-confirmacao { display: block; margin: 10px auto 0; padding: 8px; border: 0; background: transparent; color: var(--primary); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.reenviar-confirmacao:disabled { opacity: .65; cursor: default; }
 #login-status:empty { display: none; }
 #login-status { margin-top: 16px; padding: 12px; border-left: 3px solid var(--primary); color: var(--primary); font-size: 13px; background: #591d3b06; }
 .criar-conta { text-align: center; margin: 24px 0; font-size: 13px; color: var(--muted); }
