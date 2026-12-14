@@ -130,23 +130,118 @@ a {
 
 /* Página de contato */
 
+/* Destaque de contato */
+
+.contato-destaque {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 36px;
+    min-height: 290px;
+    margin-bottom: 36px;
+    padding: 40px 44px;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 90% 20%, #a45a773d, transparent 60%),
+        linear-gradient(135deg, #591D3B, #41142b);
+    color: var(--creme);
+}
+
+.contato-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.contato-selo {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.contato-destaque h1 {
+    max-width: 620px;
+    margin-bottom: 16px;
+    color: var(--creme);
+    font-size: clamp(30px, 3.5vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.contato-destaque p {
+    max-width: 65ch;
+    color: #fbf4e9d9;
+    font-size: 15px;
+}
+
+
+.contato-ilustracao {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contato-ilustracao svg {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    overflow: visible;
+}
+
+.contato-ilustracao > span {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    color: #fbf4e9b3;
+    font-size: 12px;
+}
+
+
+/* Responsividade do destaque */
+
+@media(max-width: 900px) {
+    .contato-destaque {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 20px;
+        padding: 36px 32px;
+    }
+}
+
+@media(max-width: 600px) {
+    .contato-destaque {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        min-height: auto;
+        padding: 32px 24px;
+        border-radius: 18px;
+    }
+
+    .contato-destaque h1 {
+        font-size: 32px;
+    }
+
+    .contato-ilustracao {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .contato-ilustracao > span {
+        font-size: 11px;
+    }
+}
+
+/* Conteúdo da página */
+
 .secao {
     width: min(1200px, calc(100% - 64px));
     margin: auto;
     padding: 56px 0;
-}
-
-.contato h1 {
-    font-size: clamp(32px, 4vw, 42px);
-    line-height: 1.2;
-    color: var(--vinho);
-    margin-bottom: 12px;
-    letter-spacing: -.8px;
-}
-
-.contato > p {
-    color: #705a65;
-    max-width: 70ch;
 }
 
 .contato form {
@@ -256,10 +351,6 @@ a {
 
     .secao {
         padding: 40px 0;
-    }
-
-    .contato h1 {
-        font-size: 34px;
     }
 
     .rodape {
