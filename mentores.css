@@ -1,0 +1,74 @@
+.mentores-cabecalho [aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.mentores-pagina {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 12px 0 44px;
+}
+.mentores-abertura {
+    padding: clamp(24px, 5vw, 58px);
+    border-radius: 24px;
+    background: var(--vinho);
+    color: var(--creme);
+}
+.mentores-selo { color: #ffd676; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+.mentores-abertura h1 { margin: .24em 0 .36em; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
+.mentores-abertura > p:not(.mentores-selo), .mentores-proximo p { max-width: 62ch; }
+.mentores-abertura .botao { margin-top: 18px; }
+.mentores-abertura :focus-visible { outline-color: #ffd676; }
+.mentores-lista { margin-top: 28px; scroll-margin-top: 12px; }
+.mentores-lista h2, .mentores-proximo h2 { color: var(--vinho); }
+.mentores-aviso {
+    margin: 8px 0 16px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--vinho);
+    border-radius: 4px;
+    background: #591d3b0a;
+}
+.mentores-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.mentor-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    background: #fffaf4;
+}
+.mentor-retrato { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center; }
+.mentor-card-conteudo { padding: 17px; }
+.mentor-card-area { color: var(--vinho); font-weight: 700; font-size: .8rem; }
+.mentor-card h3 { margin: 2px 0 8px; color: var(--vinho); font-size: 1.45rem; }
+.mentor-tags, .mentores-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+}
+.mentor-tags li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ebced8;
+    color: var(--vinho);
+    font-size: .8rem;
+    font-weight: 700;
+}
+.mentores-proximo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 30px;
+    padding: clamp(18px, 4vw, 30px);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+}
+.mentores-acoes { margin: 0; }
+.mentores-rodape { padding: 18px max(20px, calc((100% - 1100px) / 2)); border-top: 1px solid var(--borda); }
