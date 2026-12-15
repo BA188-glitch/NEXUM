@@ -1,0 +1,7 @@
+#perfil-portal [hidden] { display: none !important; }
+#perfil-form :is(input[type="text"],textarea,fieldset) { box-sizing: border-box; width: 100%; max-width: 40rem; }
+#perfil-form :is(input[type="text"],textarea) { border: 1px solid #b79ba7; border-radius: .5rem; padding: .65rem; font: inherit; color: inherit; }
+#perfil-materias { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .45rem; padding: .75rem; border: 1px solid #b79ba7; border-radius: .5rem; }
+#perfil-materias label { display: flex; align-items: center; gap: .35rem; min-height: 2.25rem; }
+#perfil-form button { margin-bottom: .75rem; }
+#perfil-fila article { overflow-wrap: anywhere; }

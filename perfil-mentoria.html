@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil de mentoria | Nexum</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="mentores.css">
+  <link rel="stylesheet" href="mentorias.css">
+  <link rel="stylesheet" href="perfil-mentoria.css">
+  <script type="module" src="perfil-mentoria.js"></script>
+</head>
+<body>
+<main class="mentores-pagina" id="perfil-portal">
+  <section class="mentores-abertura">
+    <p class="mentores-selo">NEXUM / MENTORIA</p>
+    <h1>Meu perfil de mentoria</h1>
+    <p>Com o e-mail confirmado, publique seu perfil para aparecer em Mentores e abrir horários. O cadastro não publica esses dados sozinho.</p>
+    <a class="botao contorno" href="mentorias.html">Voltar para Minhas mentorias</a>
+  </section>
+  <p class="agenda-status" id="perfil-status" role="status" aria-live="polite">Carregando...</p>
+  <p id="perfil-login" hidden><a href="entrar.html">Entrar na Nexum</a> com seu e-mail confirmado.</p>
+  <section class="agenda-section" id="perfil-conta" hidden>
+    <h2>Dados públicos</h2>
+    <p id="perfil-estado"></p>
+    <form id="perfil-form">
+      <p><label for="perfil-nome">Nome público</label><br>
+        <input id="perfil-nome" name="nome" type="text" minlength="2" maxlength="80" autocomplete="name" required></p>
+      <p><label for="perfil-bio">Bio de mentoria</label><br>
+        <textarea id="perfil-bio" name="bio" rows="4" minlength="10" maxlength="600" cols="38" required aria-describedby="perfil-bio-nota"></textarea></p>
+      <p id="perfil-bio-nota">Diga como você ensina. Não coloque e-mail, telefone, endereço ou link de reunião.</p>
+      <fieldset id="perfil-materias"><legend>Matérias (escolha de 1 a 8)</legend></fieldset>
+      <p><label><input id="perfil-aceite" type="checkbox" required> Autorizo o Nexum a exibir publicamente meu nome, bio e matérias ao clicar em Publicar perfil. Posso retirar o perfil por aqui.</label></p>
+      <button class="botao vinho" type="submit" id="perfil-enviar">Publicar perfil</button>
+    </form>
+    <button class="botao contorno" type="button" id="perfil-retirar" hidden>Retirar autorização</button>
+  </section>
+</main>
+</body>
+</html>
