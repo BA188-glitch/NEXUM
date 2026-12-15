@@ -3,58 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversas | Nexum</title>
+  <title>Conversas | NEXUM</title>
+  <meta name="description" content="Converse com segurança com estudantes e mentores na Nexum mediante aceite prévio de convite.">
+  <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="chat.css">
   <script type="module" src="chat.js"></script>
 </head>
 <body>
-  <header><a class="brand" href="index.html">nexum.</a><a href="index.html">Voltar ao início</a></header>
-  <main>
-    <div class="intro"><span>NINGUÉM APRENDE SOZINHO</span><h1>Uma conversa abre caminhos.</h1><p>Converse sobre sua mentoria e compartilhe o link do Google Meet.</p></div>
+  <a class="skip-link" href="#chat-principal">Ir para conversas</a>
+
+  <div class="site-header-wrap">
+    <header class="cabecalho">
+      <a class="logo" href="index.html" aria-label="Nexum, início">
+        <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+        <span>nexum</span>
+      </a>
+
+      <nav class="menu-principal" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="Cursos.html">Cursos</a>
+        <a href="mentores.html">Mentores</a>
+        <a href="mentorias.html">Minhas mentorias</a>
+        <a href="Chat.html" aria-current="page">Conversas</a>
+      </nav>
+
+      <div class="menu-acesso">
+        <a href="index.html" class="botao contorno pequeno">Voltar ao início</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </header>
+  </div>
+
+  <main class="chat-main" id="chat-principal">
+    <div class="intro">
+      <span class="selo-editorial sobre-escuro">Ninguém aprende sozinho</span>
+      <h1>Uma conversa abre caminhos.</h1>
+      <p>Converse sobre sua mentoria com proteção por convite e compartilhe links do Google Meet de forma segura.</p>
+    </div>
+
     <p id="status" role="status" aria-live="polite">Carregando…</p>
+
     <section id="auth-panel" hidden aria-labelledby="auth-title">
-      <h2 id="auth-title">Entre para conversar</h2><p>Entre com a conta que você criou no cadastro de aluno ou mentor.</p><p><a href="entrar.html">Entrar na Nexum</a></p>
+      <h2 id="auth-title">Entre para conversar</h2>
+      <p>Entre com a conta que você criou no cadastro de aluno ou mentor para enviar convites e acompanhar suas mensagens.</p>
+      <a class="botao vinho" href="entrar.html">Entrar na Nexum <span aria-hidden="true">→</span></a>
     </section>
+
     <section id="chat-panel" hidden aria-label="Suas conversas">
-      <div class="account"><span id="account-email"></span><button id="sign-out" class="secondary" type="button">Sair</button></div>
+      <div class="account">
+        <div class="account-info">
+          <span class="account-dot" aria-hidden="true"></span>
+          <span id="account-email"></span>
+        </div>
+        <button id="sign-out" class="secondary" type="button">Sair da conta</button>
+      </div>
+
       <div class="workspace">
         <aside>
           <h2>Conversas</h2>
+
           <section class="chat-notices" aria-label="Avisos do chat">
             <p id="chat-notice-count" role="status" aria-live="polite"></p>
             <button id="enable-chat-notices" class="secondary" type="button" aria-describedby="chat-notice-permission">Ativar avisos do navegador</button>
             <p id="chat-notice-permission" class="hint" role="status"></p>
           </section>
-          <form id="new-conversation"><label for="recipient">E-mail do aluno ou mentor</label><input id="recipient" type="email" required placeholder="pessoa@exemplo.com"><button type="submit">Enviar convite</button></form>
-          <p class="hint">Para conversar, a outra pessoa precisa ter uma conta confirmada e aceitar seu convite.</p>
+
+          <form id="new-conversation">
+            <label for="recipient">E-mail do aluno ou mentor</label>
+            <input id="recipient" type="email" required placeholder="pessoa@exemplo.com">
+            <button type="submit">Enviar convite</button>
+            <p class="hint">Para conversar, a outra pessoa precisa ter conta confirmada e aceitar seu convite.</p>
+          </form>
+
           <button id="refresh-chat" class="secondary" type="button">Atualizar conversas</button>
           <div id="conversation-list"></div>
         </aside>
+
         <section class="conversation" aria-labelledby="conversation-title">
-          <h2 id="conversation-title">Escolha uma conversa</h2>
-          <p class="hint" id="conversation-detail">Escolha uma conversa ou envie um convite.</p>
+          <div class="conversation-header">
+            <h2 id="conversation-title">Escolha uma conversa</h2>
+            <p class="hint" id="conversation-detail">Escolha uma conversa na lista ao lado ou envie um novo convite.</p>
+          </div>
+
           <div id="messages" role="log" aria-label="Mensagens" aria-live="polite"></div>
+
           <div id="invite-actions" class="chat-actions" hidden>
             <button id="accept-chat" type="button">Aceitar convite</button>
             <button id="decline-chat" type="button" class="secondary">Recusar</button>
           </div>
+
           <div id="safety-actions" class="chat-actions" hidden>
             <button id="block-chat" type="button" class="secondary">Bloquear conversa</button>
             <button id="report-chat" type="button" class="secondary" aria-controls="report-form">Denunciar</button>
           </div>
+
           <form id="report-form" hidden>
             <label for="report-reason">Motivo da denúncia</label>
             <select id="report-reason" required>
               <option value="">Escolha um motivo</option>
-              <option value="assédio">Assédio</option><option value="spam">Spam</option><option value="outro">Outro</option>
+              <option value="assédio">Assédio</option>
+              <option value="spam">Spam</option>
+              <option value="outro">Outro</option>
             </select>
             <p class="hint">A denúncia é registrada sem copiar o conteúdo da conversa. Não há atendimento em tempo real.</p>
             <button id="send-report" type="submit">Registrar denúncia</button>
           </form>
-          <form id="message-form" hidden><label for="message">Sua mensagem ou link do Meet</label><textarea id="message" rows="3" maxlength="2000" required disabled placeholder="Escreva aqui…"></textarea><button id="send" type="submit" disabled>Enviar mensagem</button></form>
+
+          <form id="message-form" hidden>
+            <label for="message">Sua mensagem ou link do Meet</label>
+            <textarea id="message" rows="3" maxlength="2000" required disabled placeholder="Escreva aqui…"></textarea>
+            <button id="send" type="submit" disabled>Enviar mensagem <span aria-hidden="true">→</span></button>
+          </form>
         </section>
       </div>
     </section>
   </main>
+
+  <footer class="rodape-institucional">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+          <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+          <span>nexum</span>
+        </a>
+        <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+      </div>
+      <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+        <div>
+          <h2>Plataforma</h2>
+          <ul>
+            <li><a href="Cursos.html">Cursos disponíveis</a></li>
+            <li><a href="mentores.html">Mentores</a></li>
+            <li><a href="mentorias.html">Minhas mentorias</a></li>
+            <li><a href="Chat.html">Conversas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Participe</h2>
+          <ul>
+            <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+            <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+            <li><a href="entrar.html">Entrar na conta</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Suporte</h2>
+          <ul>
+            <li><a href="feedback.html">Central de feedback</a></li>
+            <li><a href="simulador_agenda.html">Contato</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="rodape-base">
+      <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+      <span>Aprendizagem colaborativa e voluntária</span>
+    </div>
+  </footer>
+
+  <script>
+    const wrap = document.querySelector(".site-header-wrap");
+    const header = document.querySelector(".cabecalho");
+    const toggle = document.getElementById("menu-toggle");
+    const nav = document.querySelector(".menu-principal");
+    if (wrap) {
+      const sync = () => wrap.classList.toggle("is-scrolled", window.scrollY > 8);
+      sync();
+      window.addEventListener("scroll", sync, { passive: true });
+    }
+    if (header && toggle && nav) {
+      const setOpen = open => {
+        header.classList.toggle("menu-aberto", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+      };
+      toggle.addEventListener("click", () => setOpen(!header.classList.contains("menu-aberto")));
+      nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && header.classList.contains("menu-aberto")) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    }
+  </script>
 </body>
 </html>

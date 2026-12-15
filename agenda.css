@@ -1,182 +1,46 @@
+/* ==========================================================================
+   NEXUM — Página de Contato (construído sobre css/global.css)
+   ========================================================================== */
 
-:root {
-    --vinho: #591D3B;
-    --creme: #FBF4E9;
-    --rosa: #EBCED8;
-    --amarelo: #F8B832;
-    --escuro: #1A0A12;
-    --borda: #591d3b26;
+.contato-main {
+    width: min(var(--container), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 68px;
 }
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: var(--creme);
-    color: var(--escuro);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-h1,
-p {
-    margin: 0;
-}
-
-a {
-    color: var(--vinho);
-    text-underline-offset: 4px;
-}
-
-:focus-visible {
-    outline: 3px solid var(--vinho);
-    outline-offset: 5px;
-}
-
-/* Cabeçalho */
-
-.cabecalho {
-    width: min(1200px, calc(100% - 64px));
-    margin: auto;
-    min-height: 96px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-}
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    flex-shrink: 0;
-}
-
-.logo img {
-    display: block;
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-}
-
-.logo span {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1.3px;
-}
-
-.menu-principal,
-.menu-acesso {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.menu-principal a {
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.menu-principal a:hover {
-    text-decoration: underline;
-}
-
-.menu-acesso {
-    gap: 10px;
-}
-
-/* Botões */
-
-.botao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 10px 20px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    font: 600 13px/1.4 Arial, sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color .2s;
-}
-
-.vinho {
-    background: var(--vinho);
-    color: var(--creme);
-}
-
-.vinho:hover {
-    background: #3f1429;
-}
-
-.amarelo {
-    background: var(--amarelo);
-    color: var(--escuro);
-}
-
-.contorno {
-    border-color: var(--vinho);
-    color: var(--vinho);
-    background: transparent;
-}
-
-.contorno:hover {
-    background: #591d3b09;
-}
-
-/* Página de contato */
-
-/* Destaque de contato */
 
 .contato-destaque {
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     align-items: center;
     gap: 36px;
-    min-height: 290px;
-    margin-bottom: 36px;
-    padding: 40px 44px;
-    border-radius: 24px;
+    padding: clamp(28px, 4.5vw, 48px);
+    border-radius: var(--radius-xl);
     background:
-        radial-gradient(ellipse at 90% 20%, #a45a773d, transparent 60%),
-        linear-gradient(135deg, #591D3B, #41142b);
+        radial-gradient(ellipse at 90% 20%, rgba(248, 184, 50, 0.2), transparent 55%),
+        radial-gradient(ellipse at 12% 90%, rgba(164, 90, 119, 0.34), transparent 58%),
+        linear-gradient(135deg, var(--vinho) 0%, var(--vinho-profundo) 100%);
     color: var(--creme);
-}
-
-.contato-texto {
-    position: relative;
-    z-index: 1;
-}
-
-.contato-selo {
-    display: block;
-    margin-bottom: 18px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
+    box-shadow: var(--shadow-wine);
+    margin-bottom: 36px;
 }
 
 .contato-destaque h1 {
-    max-width: 620px;
-    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    max-width: 18ch;
+    margin: 16px 0 12px;
     color: var(--creme);
-    font-size: clamp(30px, 3.5vw, 42px);
-    line-height: 1.15;
-    letter-spacing: -1.2px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
 }
 
 .contato-destaque p {
-    max-width: 65ch;
-    color: #fbf4e9d9;
-    font-size: 15px;
+    max-width: 54ch;
+    color: rgba(251, 244, 233, 0.85);
+    font-size: 0.98rem;
 }
-
 
 .contato-ilustracao {
     min-width: 0;
@@ -189,178 +53,111 @@ a {
 .contato-ilustracao svg {
     display: block;
     width: 100%;
-    max-width: 320px;
+    max-width: 300px;
     height: auto;
     overflow: visible;
 }
 
 .contato-ilustracao > span {
     display: block;
-    margin-top: 8px;
+    margin-top: 6px;
     text-align: center;
-    color: #fbf4e9b3;
-    font-size: 12px;
-}
-
-
-/* Responsividade do destaque */
-
-@media(max-width: 900px) {
-    .contato-destaque {
-        grid-template-columns: 1fr 0.8fr;
-        gap: 20px;
-        padding: 36px 32px;
-    }
-}
-
-@media(max-width: 600px) {
-    .contato-destaque {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        min-height: auto;
-        padding: 32px 24px;
-        border-radius: 18px;
-    }
-
-    .contato-destaque h1 {
-        font-size: 32px;
-    }
-
-    .contato-ilustracao {
-        max-width: 300px;
-        margin: 0 auto;
-    }
-
-    .contato-ilustracao > span {
-        font-size: 11px;
-    }
-}
-
-/* Conteúdo da página */
-
-.secao {
-    width: min(1200px, calc(100% - 64px));
-    margin: auto;
-    padding: 56px 0;
-}
-
-.contato form {
-    max-width: 620px;
-    display: grid;
-    gap: 10px;
-    margin-top: 28px;
-}
-
-.campo {
-    display: grid;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.campo label {
-    font-size: 14px;
+    color: rgba(251, 244, 233, 0.76);
+    font-size: 0.8rem;
     font-weight: 600;
 }
 
-.campo input,
-.campo textarea {
-    width: 100%;
-    min-width: 0;
+.contato-conteudo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+}
+
+.contato-dicas {
+    display: grid;
+    gap: 14px;
+}
+
+.contato-dica-card {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--borda);
-    border-radius: 8px;
-    padding: 12px 14px;
-    background: white;
+    background: var(--creme-claro);
+    box-shadow: var(--shadow-xs);
+}
+
+.contato-dica-card h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.contato-dica-card p {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+.contato-dica-card a {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.contato-form-card {
+    padding: clamp(24px, 4vw, 38px);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--borda);
+    background: var(--branco);
+    box-shadow: var(--shadow-md);
+}
+
+.contato-form-card form {
+    display: grid;
+    gap: 18px;
+}
+
+.contato-form-card .campo {
+    display: grid;
+    gap: 7px;
+}
+
+.contato-form-card .campo label {
+    font-size: 0.88rem;
+    font-weight: 700;
     color: var(--escuro);
-    font: inherit;
 }
 
-.campo input {
-    min-height: 46px;
+.contato-form-card .campo-duplo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.campo textarea {
-    resize: vertical;
-}
-
-.contato button {
+.contato-form-card button[type="submit"] {
     justify-self: start;
 }
 
-/* Rodapé */
-
-.rodape {
-    border-top: 1px solid var(--borda);
-    padding: 28px 32px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    font-size: 13px;
-    color: #705a65;
-}
-
-.rodape nav {
-    display: flex;
-    gap: 24px;
-}
-
-/* Responsividade */
-
-@media(max-width: 900px) {
-    .cabecalho {
-        flex-wrap: wrap;
-        padding: 20px 0;
-        gap: 18px;
+@media (max-width: 880px) {
+    .contato-destaque,
+    .contato-conteudo-grid {
+        grid-template-columns: 1fr;
     }
 
-    .menu-principal {
-        order: 3;
-        width: 100%;
-        justify-content: center;
+    .contato-ilustracao {
+        max-width: 260px;
+        margin: 0 auto;
     }
 }
 
-@media(max-width: 600px) {
-
-    .cabecalho,
-    .secao {
-        width: calc(100% - 40px);
+@media (max-width: 640px) {
+    .contato-main {
+        width: calc(100% - 32px);
+        padding: 20px 0 48px;
     }
 
-    .logo span {
-        font-size: 22px;
-    }
-
-    .logo img {
-        width: 32px;
-        height: 32px;
-    }
-
-    .menu-acesso .botao {
-        padding: 9px 12px;
-        font-size: 12px;
-    }
-
-    .menu-principal {
-        flex-wrap: wrap;
-        gap: 12px 20px;
-    }
-
-    .menu-principal a {
-        font-size: 12px;
-    }
-
-    .secao {
-        padding: 40px 0;
-    }
-
-    .rodape {
-        flex-direction: column;
-        padding: 24px 20px;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    .botao {
-        transition: none;
+    .contato-form-card .campo-duplo {
+        grid-template-columns: 1fr;
     }
 }

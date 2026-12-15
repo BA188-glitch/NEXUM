@@ -4,53 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entrar | NEXUM</title>
+    <meta name="description" content="Acesse sua conta Nexum para agendar mentorias e conversar com mentores voluntários.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="login.css">
     <script type="module" src="./login.js"></script>
 </head>
 <body class="login-page">
-    <header class="login-header">
-    <a class="login-brand" href="index.html">
-        <img src="assets/logo nexum.jpeg" alt="NEXUM">
-    </a>
+    <div class="site-header-wrap">
+        <header class="cabecalho login-header">
+            <a class="logo" href="index.html" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
 
-    <a class="back-link" href="index.html">
-        ← Voltar ao início
-    </a>
-</header>
+            <a class="botao contorno pequeno" href="index.html">
+                <span aria-hidden="true">←</span> Voltar ao início
+            </a>
+        </header>
+    </div>
+
     <main class="pagina-login">
         <aside class="mensagem-login">
-            <span class="identificador"><span class="connection-dot" aria-hidden="true"></span> NINGUÉM APRENDERÁ SOZINHO</span>
+            <span class="identificador"><span class="connection-dot" aria-hidden="true"></span> NINGUÉM APRENDE SOZINHO</span>
             <h1>Conecte conhecimento.<br>Transforme seu futuro.</h1>
-            <p>Encontre mentores voluntários para esclarecer dúvidas, compartilhar experiências e avançar nos seus estudos.</p>
+            <p>Encontre mentores voluntários para esclarecer dúvidas, compartilhar experiências e avançar nos seus estudos com acompanhamento próximo.</p>
             <div class="connection-art" aria-hidden="true">
-                <svg viewBox="0 0 480 150" fill="none"><path d="M40 100C130 100 110 35 240 70S355 130 440 40"/><path d="M40 100C160 155 300 0 440 40"/><circle cx="40" cy="100" r="8"/><circle cx="240" cy="70" r="13"/><circle cx="440" cy="40" r="8"/></svg>
+                <svg viewBox="0 0 480 150" fill="none">
+                    <path d="M40 100C130 100 110 35 240 70S355 130 440 40"/>
+                    <path d="M40 100C160 155 300 0 440 40"/>
+                    <circle cx="40" cy="100" r="8"/>
+                    <circle cx="240" cy="70" r="13"/>
+                    <circle cx="440" cy="40" r="8"/>
+                </svg>
                 <span class="connection-tag tag-student">Vontade de aprender</span>
                 <span class="connection-tag tag-mentor">Conhecimento para compartilhar</span>
             </div>
             <div class="panel-note"><span aria-hidden="true">↗</span> Uma conversa pode abrir novos caminhos.</div>
         </aside>
+
         <section class="formulario-login" aria-labelledby="titulo-login">
-            <span class="form-eyebrow">BEM-VINDO À NEXUM</span>
-            <h2 id="titulo-login">Entrar</h2>
-            <p class="descricao">Acesse sua conta para continuar aprendendo com nossos mentores voluntários.</p>
+            <span class="form-eyebrow">BEM-VINDO DE VOLTA</span>
+            <h2 id="titulo-login">Entrar na Nexum</h2>
+            <p class="descricao">Acesse sua conta para continuar aprendendo ou mentorando na plataforma.</p>
+
             <form id="form-login" method="post">
-                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" autocomplete="username" placeholder="Digite seu e-mail" required></div>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+                </div>
+
                 <div class="campo">
                     <label for="senha">Senha</label>
                     <div class="campo-senha">
                         <input type="password" id="senha" autocomplete="current-password" placeholder="Digite sua senha" required>
-                        <button type="button" id="mostrar-senha" aria-label="Mostrar senha" aria-controls="senha" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="risco-olho" d="M3 3L21 21" style="display:none"/></svg></button>
+                        <button type="button" id="mostrar-senha" aria-label="Mostrar senha" aria-controls="senha" aria-pressed="false">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path id="risco-olho" d="M3 3L21 21" style="display:none"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
+
                 <button class="recuperar" type="button" id="recuperar-senha">Esqueceu sua senha?</button>
-                <button type="submit" class="botao-entrar" disabled>Entrar <span aria-hidden="true">→</span></button>
-                <button class="reenviar-confirmacao" type="button" id="reenviar-confirmacao" aria-describedby="login-status" disabled>Reenviar confirmação de e-mail</button>
-                <p id="login-status" role="status" aria-live="polite">Carregando o login…</p><noscript>Ative o JavaScript para entrar com segurança.</noscript>
+
+                <button type="submit" class="botao vinho botao-entrar" disabled>
+                    <span>Entrar</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <button class="reenviar-confirmacao" type="button" id="reenviar-confirmacao" aria-describedby="login-status" disabled>
+                    Não recebeu o e-mail? Reenviar confirmação
+                </button>
+
+                <p id="login-status" role="status" aria-live="polite">Carregando o login…</p>
+                <noscript>Ative o JavaScript para entrar com segurança.</noscript>
             </form>
-            <p class="criar-conta">Não tem uma conta? <a href="cadastro_alunos.html">Cadastre-se</a></p>
-            <div class="mentor-invite"><span>Seu conhecimento faz a diferença.</span><a href="cadastro_mentores.html">Quero ser mentor <span aria-hidden="true">↗</span></a></div>
+
+            <p class="criar-conta">Não tem uma conta? <a href="cadastro_alunos.html">Cadastre-se como aluno</a></p>
+
+            <div class="mentor-invite">
+                <span>Seu conhecimento faz a diferença.</span>
+                <a href="cadastro_mentores.html">Quero ser mentor voluntário <span aria-hidden="true">↗</span></a>
+            </div>
         </section>
     </main>
-    <footer class="login-footer">Aprender, compartilhar e crescer juntos.</footer>
+
+    <footer class="login-footer">
+        Nexum · Aprender, compartilhar e crescer juntos.
+    </footer>
 </body>
 </html>

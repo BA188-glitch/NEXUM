@@ -1,63 +1,327 @@
-/* Estilos completos da tela: nao depende do CSS das outras paginas. */
-.login-page { --primary: #591D3B; --secondary: #FBF4E9; --dark: #1A0A12; --white: #FFFFFF; --border: #dfcfd3; --muted: #705a65; margin: 0; color: var(--dark); font-family: Arial, sans-serif; line-height: 1.6; min-height: 100vh; background: radial-gradient(ellipse at 8% 80%, #591d3b08, transparent 55%), var(--secondary); }
-.login-page *, .login-page *::before, .login-page *::after { box-sizing: border-box; }
-.login-page h1, .login-page h2, .login-page p { padding: 0; margin: 0; }
-.login-page a { color: var(--primary); text-underline-offset: 4px; }
-.login-page button, .login-page input { font: inherit; }
-.login-page button { cursor: pointer; }
-.login-page :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
-.login-page .campo { display: flex; flex-direction: column; gap: 8px; margin: 0 0 20px; min-width: 0; }
-.login-page label { font-size: 14px; font-weight: 600; }
-.login-page input { display: block; width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--dark); background: var(--white); }
-.login-page input::placeholder { color: var(--muted); opacity: .85; }
-.login-page input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px #591d3b18; }
-.login-page .mensagem-login h1, .login-page .identificador, .login-page .connection-tag { color: var(--secondary); }
-.login-page .botao-entrar { min-height: 52px; padding: 14px 20px; background: var(--primary); color: var(--white); border: 1px solid var(--primary); border-radius: 8px; font-weight: 700; }
-.login-page .botao-entrar:hover { background: var(--dark); }
-.login-page .login-brand { display: flex; align-items: center; flex: 0 0 auto; }
-.login-page .login-brand img { display: block; width: 100px; height: 64px; object-fit: contain; }
-.login-page .back-link { white-space: nowrap; }
-.login-page .login-footer { text-align: center; color: var(--muted); }
-.login-header { max-width: 1280px; margin: auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #591d3b18; }
-.login-brand { font-size: 34px; letter-spacing: -2px; font-weight: 800; text-decoration: none; }
-.login-brand span { color: var(--dark); }
-.back-link { font-size: 14px; text-decoration: none; display: flex; gap: 10px; align-items: center; }
-.back-link:hover { text-decoration: underline; }
-.pagina-login { max-width: 1280px; margin: auto; padding: 64px 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
-.mensagem-login { position: relative; overflow: hidden; padding: 48px 40px 30px; border-radius: 28px; color: var(--secondary); background: radial-gradient(ellipse at 90% 15%, #a45a7740, transparent 60%), linear-gradient(145deg, #591d3b, #41142b); box-shadow: 0 24px 60px #591d3b12; }
-.identificador { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
-.connection-dot { width: 7px; height: 7px; border-radius: 50%; background: #edc9ad; box-shadow: 0 0 0 5px #edc9ad12; flex-shrink: 0; }
-.mensagem-login h1 { font-size: clamp(32px, 3.5vw, 48px); line-height: 1.15; letter-spacing: -1.8px; margin: 32px 0 24px; }
-.mensagem-login > p { font-size: 16px; line-height: 1.8; color: #fbf4e9d9; max-width: 43ch; }
-.connection-art { position: relative; height: 170px; margin-top: 24px; }
-.connection-art svg { width: 100%; height: 100%; overflow: visible; }
-.connection-art path { stroke: #fbf4e936; stroke-width: 1; }
-.connection-art circle { fill: #e4bb9d; stroke: #fbf4e930; stroke-width: 10; transform-box: fill-box; transform-origin: center; animation: connection-pulse 5s ease-in-out infinite; }
-.connection-art circle:nth-of-type(2) { animation-delay: 1s; }
-.connection-tag { position: absolute; padding: 6px 10px; border: 1px solid #fbf4e92b; border-radius: 8px; background: #fbf4e909; font-size: 10px; }
-.tag-student { left: 0; top: 12px; }
-.tag-mentor { right: 0; bottom: 0; }
-.panel-note { border-top: 1px solid #fbf4e926; margin-top: 22px; padding-top: 18px; display: flex; gap: 10px; font-size: 11px; color: #fbf4e9b3; }
-.form-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--muted); }
-.formulario-login h2 { font-size: 36px; line-height: 1.2; letter-spacing: -1px; margin: 10px 0 16px; }
-.descricao { color: var(--muted); font-size: 15px; margin-bottom: 30px; max-width: 40ch; }
-.campo-senha { position: relative; }
-.login-page .campo-senha input { padding-right: 58px; }
-.login-page input { min-height: 54px; transition: border-color .2s, box-shadow .2s; }
-#mostrar-senha { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 6px; color: var(--primary); background: transparent; }
-#mostrar-senha:hover { background: var(--secondary); }
-.recuperar { display: block; margin: -4px 0 24px auto; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-.botao-entrar { width: 100%; display: flex; justify-content: space-between; align-items: center; transition: background .2s, box-shadow .2s; }
-.botao-entrar:hover { box-shadow: 0 6px 16px #591d3b20; }
-.reenviar-confirmacao { display: block; margin: 10px auto 0; padding: 8px; border: 0; background: transparent; color: var(--primary); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.reenviar-confirmacao:disabled { opacity: .65; cursor: default; }
-#login-status:empty { display: none; }
-#login-status { margin-top: 16px; padding: 12px; border-left: 3px solid var(--primary); color: var(--primary); font-size: 13px; background: #591d3b06; }
-.criar-conta { text-align: center; margin: 24px 0; font-size: 13px; color: var(--muted); }
-.criar-conta a { font-weight: 700; }
-.mentor-invite { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
-.mentor-invite a { font-weight: 600; font-size: 14px; }
-.login-page .login-footer { border: 0; padding: 0 24px 24px; font-size: 11px; }
-@keyframes connection-pulse { 50% { opacity: .6; transform: scale(.88); } }
-@media (max-width: 800px) { .pagina-login { grid-template-columns: 1fr; max-width: 560px; padding: 32px 24px; gap: 36px; } .mensagem-login { padding: 28px; border-radius: 20px; } .mensagem-login h1 { font-size: 32px; margin-top: 22px; } .connection-art { display: none; } .panel-note { margin-top: 24px; } .login-header { padding: 20px 24px; } }
-@media (prefers-reduced-motion: reduce) { .login-page *, .login-page *::before, .login-page *::after { animation: none !important; transition: none !important; } }
+/* ==========================================================================
+   NEXUM — Tela de Login Premium (construído sobre css/global.css)
+   ========================================================================== */
+
+.login-page .pagina-login {
+    width: min(1160px, calc(100% - 48px));
+    margin: auto;
+    padding: clamp(32px, 5vw, 56px) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.94fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+}
+
+.mensagem-login {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(32px, 4vw, 48px);
+    border-radius: var(--radius-xl);
+    color: var(--creme);
+    background:
+        radial-gradient(ellipse at 90% 15%, rgba(248, 184, 50, 0.2), transparent 55%),
+        radial-gradient(ellipse at 15% 88%, rgba(164, 90, 119, 0.35), transparent 58%),
+        linear-gradient(145deg, var(--vinho) 0%, var(--vinho-profundo) 100%);
+    box-shadow: var(--shadow-wine);
+}
+
+.identificador {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(251, 244, 233, 0.1);
+    border: 1px solid rgba(251, 244, 233, 0.18);
+    color: #FFE097;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amarelo);
+    box-shadow: 0 0 0 5px rgba(248, 184, 50, 0.2);
+    flex-shrink: 0;
+}
+
+.mensagem-login h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--creme);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 28px 0 18px;
+}
+
+.mensagem-login > p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: rgba(251, 244, 233, 0.84);
+    max-width: 44ch;
+}
+
+.connection-art {
+    position: relative;
+    height: 164px;
+    margin-top: 26px;
+}
+
+.connection-art svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.connection-art path {
+    stroke: rgba(251, 244, 233, 0.3);
+    stroke-width: 1.5;
+}
+
+.connection-art circle {
+    fill: var(--amarelo);
+    stroke: rgba(251, 244, 233, 0.25);
+    stroke-width: 10;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: connection-pulse 5s ease-in-out infinite;
+}
+
+.connection-art circle:nth-of-type(2) {
+    animation-delay: 1.1s;
+}
+
+.connection-art circle:nth-of-type(3) {
+    animation-delay: 2.2s;
+}
+
+.connection-tag {
+    position: absolute;
+    padding: 7px 12px;
+    border: 1px solid rgba(251, 244, 233, 0.24);
+    border-radius: var(--radius-pill);
+    background: rgba(251, 244, 233, 0.1);
+    backdrop-filter: blur(6px);
+    color: var(--creme);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.tag-student {
+    left: 0;
+    top: 10px;
+}
+
+.tag-mentor {
+    right: 0;
+    bottom: 4px;
+}
+
+.panel-note {
+    border-top: 1px solid rgba(251, 244, 233, 0.16);
+    margin-top: 24px;
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: rgba(251, 244, 233, 0.75);
+}
+
+/* Card do Formulário */
+.formulario-login {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-xl);
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: var(--shadow-md);
+}
+
+.form-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--texto-terciario);
+}
+
+.formulario-login h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 8px 0 10px;
+    color: var(--vinho);
+}
+
+.descricao {
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+    margin-bottom: 26px;
+}
+
+.login-page .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.login-page label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--escuro);
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.login-page .campo-senha input {
+    padding-right: 52px;
+}
+
+#mostrar-senha {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    color: var(--vinho);
+    background: transparent;
+    transition: background-color 0.2s var(--ease);
+}
+
+#mostrar-senha:hover {
+    background: var(--vinho-tint);
+}
+
+.recuperar {
+    display: block;
+    margin: -6px 0 22px auto;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--vinho);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.recuperar:hover {
+    color: var(--vinho-escuro);
+}
+
+.botao-entrar {
+    width: 100%;
+    min-height: 52px;
+    justify-content: space-between;
+    padding: 14px 24px;
+    font-size: 0.96rem;
+}
+
+.reenviar-confirmacao {
+    display: block;
+    margin: 14px auto 0;
+    padding: 6px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.reenviar-confirmacao:hover:not(:disabled) {
+    color: var(--vinho);
+}
+
+.reenviar-confirmacao:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#login-status:empty {
+    display: none;
+}
+
+#login-status {
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--vinho);
+    color: var(--vinho);
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: var(--vinho-tint);
+}
+
+.criar-conta {
+    text-align: center;
+    margin: 24px 0 20px;
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+.criar-conta a {
+    font-weight: 700;
+}
+
+.mentor-invite {
+    border-top: 1px solid var(--borda);
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+.mentor-invite a {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.mentor-invite a:hover {
+    text-decoration: underline;
+}
+
+.login-footer {
+    text-align: center;
+    color: var(--texto-terciario);
+    padding: 16px 24px 28px;
+    font-size: 0.82rem;
+}
+
+@keyframes connection-pulse {
+    50% {
+        opacity: 0.65;
+        transform: scale(0.88);
+    }
+}
+
+@media (max-width: 880px) {
+    .login-page .pagina-login {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        width: calc(100% - 32px);
+        gap: 24px;
+    }
+
+    .connection-art {
+        display: none;
+    }
+}

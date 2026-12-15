@@ -4,156 +4,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>NEXUM | Contato</title>
-
+    <title>Contato | NEXUM</title>
+    <meta name="description" content="Entre em contato com a equipe da Nexum para tirar dúvidas, enviar sugestões ou propor parcerias.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="agenda.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#contato-principal">Ir para o formulário de contato</a>
 
-    <header class="cabecalho">
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a href="index.html" class="logo" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
 
-        <a href="index.html" class="logo" aria-label="Nexum, início">
-            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44">
-            <span>nexum</span>
-        </a>
-        <nav aria-label="Navegação do cadastro"><a href="index.html">Voltar ao início</a></nav>
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="Cursos.html">Cursos</a>
+                <a href="mentores.html">Mentores</a>
+                <a href="mentorias.html">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+            </nav>
 
-    </header>
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
+            </div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
 
-    <main>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
 
-        <section class="secao contato" aria-labelledby="titulo-contato">
+    <p class="status-conta" id="status-conta" role="status"></p>
 
-
+    <main class="contato-main" id="contato-principal">
+        <section aria-labelledby="titulo-contato">
             <div class="contato-destaque">
-
                 <div class="contato-texto">
-                    <span class="contato-selo">ESTAMOS AQUI PARA AJUDAR</span>
-
+                    <span class="selo-editorial sobre-escuro">Estamos aqui para ajudar</span>
                     <h1 id="titulo-contato">Entre em contato com a Nexum.</h1>
-
-                    <p>
-                        Tem alguma dúvida, sugestão ou precisa de ajuda?
-                        Envie uma mensagem para nossa equipe.
-                    </p>
+                    <p>Tem alguma dúvida, sugestão ou precisa de ajuda com sua jornada na plataforma? Envie uma mensagem para nossa equipe.</p>
                 </div>
 
                 <div class="contato-ilustracao" aria-hidden="true">
-
                     <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-
                         <defs>
                             <radialGradient id="esfera" cx="35%" cy="25%" r="80%">
                                 <stop offset="0%" stop-color="#E6C1A6" />
                                 <stop offset="55%" stop-color="#FBF4E9" />
                                 <stop offset="100%" stop-color="#E6C1A6" />
                             </radialGradient>
-
                             <linearGradient id="contorno" x1="100" y1="30" x2="310" y2="190">
                                 <stop offset="0%" stop-color="#FBF4E9" />
                                 <stop offset="100%" stop-color="#E6C1A6" />
                             </linearGradient>
-
-                            <filter id="sombra" x="70" y="10" width="280" height="220"
-                                color-interpolation-filters="sRGB">
+                            <filter id="sombra" x="70" y="10" width="280" height="220" color-interpolation-filters="sRGB">
                                 <feGaussianBlur stdDeviation="12" />
                             </filter>
                         </defs>
-
-                        <!-- Sombra da esfera -->
                         <ellipse cx="210" cy="188" rx="75" ry="12" fill="#1A0A12" opacity=".25" filter="url(#sombra)" />
-
-                        <!-- Halo externo -->
                         <circle cx="210" cy="100" r="82" fill="#FBF4E9" opacity=".07" />
-
-                        <!-- Esfera principal -->
                         <circle cx="210" cy="96" r="70" fill="#1A0A12" opacity=".18" />
-
                         <circle cx="210" cy="90" r="70" fill="url(#esfera)" />
-
-                        <!-- Contorno interno -->
                         <circle cx="210" cy="90" r="62" stroke="url(#contorno)" stroke-width="2" opacity=".8" />
-
-                        <!-- Reflexo superior -->
-                        <ellipse cx="188" cy="51" rx="32" ry="13" fill="white" opacity=".24"
-                            transform="rotate(-28 188 51)" />
-
-                        <!-- Ícone do telefone -->
-                        <path d="
-        M190 65
-        C186 65 182 69 183 74
-        C187 99 201 113 226 117
-        C231 118 235 114 235 109
-        L235 101
-        C235 98 233 96 230 95
-        L220 92
-        C217 91 214 92 212 95
-        L208 100
-        C201 96 196 91 192 83
-        L197 79
-        C199 77 200 74 198 71
-        L195 67
-        C194 65 192 65 190 65
-        Z" fill="#591D3B" />
-
-                        <!-- Pequeno brilho lateral -->
-                        <circle cx="265" cy="57" r="5" fill="#FBF4E9" opacity=".8" />
-
+                        <ellipse cx="188" cy="51" rx="32" ry="13" fill="white" opacity=".24" transform="rotate(-28 188 51)" />
+                        <path d="M190 65 C186 65 182 69 183 74 C187 99 201 113 226 117 C231 118 235 114 235 109 L235 101 C235 98 233 96 230 95 L220 92 C217 91 214 92 212 95 L208 100 C201 96 196 91 192 83 L197 79 C199 77 200 74 198 71 L195 67 C194 65 192 65 190 65 Z" fill="#591D3B" />
+                        <circle cx="265" cy="57" r="5" fill="#F8B832" opacity=".9" />
                     </svg>
-
                     <span>Estamos a um contato de distância.</span>
                 </div>
-
             </div>
 
-
-            <form action="/api/contato" method="POST">
-
-                <div class="campo">
-                    <label for="name">Nome</label>
-
-                    <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" maxlength="100"
-                        required>
+            <div class="contato-conteudo-grid">
+                <div class="contato-dicas">
+                    <div class="contato-dica-card">
+                        <h2>Quer falar direto com um mentor?</h2>
+                        <p>Se você já possui o e-mail de um mentor ou estudante da Nexum, use nossa área de Conversas com proteção por convite.</p>
+                        <a href="Chat.html">Abrir conversas →</a>
+                    </div>
+                    <div class="contato-dica-card">
+                        <h2>Avaliar a plataforma</h2>
+                        <p>Para enviar uma avaliação completa com nota e categoria, acesse a Central de Feedback.</p>
+                        <a href="feedback.html">Ir para Central de Feedback →</a>
+                    </div>
                 </div>
 
-                <div class="campo">
-                    <label for="email">E-mail</label>
+                <div class="contato-form-card">
+                    <form id="contato-form" data-static-form="contato" data-status-target="contato-status">
+                        <div class="campo-duplo">
+                            <div class="campo">
+                                <label for="name">Nome *</label>
+                                <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" maxlength="100" required>
+                            </div>
+                            <div class="campo">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                            </div>
+                        </div>
 
-                    <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email" required>
+                        <div class="campo">
+                            <label for="subject">Assunto *</label>
+                            <input type="text" id="subject" name="subject" placeholder="Qual o tema da sua mensagem?" maxlength="100" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" name="message" rows="5" minlength="10" maxlength="2000" placeholder="Escreva sua dúvida ou sugestão..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="botao vinho">Enviar mensagem <span aria-hidden="true">→</span></button>
+                        <p id="contato-status" class="aviso-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
-
-                <div class="campo">
-                    <label for="subject">Assunto</label>
-
-                    <input type="text" id="subject" name="subject" placeholder="Assunto da mensagem" maxlength="100"
-                        required>
-                </div>
-
-                <div class="campo">
-                    <label for="message">Mensagem</label>
-
-                    <textarea id="message" name="message" rows="6" minlength="10" maxlength="2000"
-                        placeholder="Escreva sua mensagem..." required></textarea>
-                </div>
-
-                <button type="submit" class="botao vinho">
-                    Enviar mensagem
-                </button>
-
-            </form>
-
+            </div>
         </section>
-
     </main>
 
-    <footer class="rodape">
-
-        <p>Nexum — Ninguém aprende sozinho.</p>
-
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
     </footer>
 
+    <script type="module" src="./home-session.js"></script>
+    <script type="module" src="./form-feedback.js"></script>
 </body>
 
 </html>

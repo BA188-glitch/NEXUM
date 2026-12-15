@@ -1,21 +1,242 @@
-.agenda-section { margin-top: 28px; }
-.agenda-section h2 { color: var(--vinho); }
-.agenda-titlebar, .agenda-fields, .agenda-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
-.agenda-titlebar { justify-content:space-between; align-items:center; margin-bottom: 12px; }
-.agenda-fields { margin: 12px 0; padding: 12px; border:1px solid var(--borda); border-radius: 12px; background: #fffaf4; }
-.agenda-fields label, .agenda-booking-form label { display:grid; gap:4px; font-weight:700; font-size:.9rem; min-width:0; }
-.agenda-fields :is(input,select), .agenda-booking-form :is(input,select) {
-    background:white; color:var(--escuro); border:1px solid #a28393; border-radius:8px;
-    padding:8px; min-height:42px; font:inherit; max-width:100%; min-width: 0;
+/* ==========================================================================
+   NEXUM — Agenda e Agendamento de Mentorias (construído sobre css/global.css)
+   ========================================================================== */
+
+.agenda-section {
+    margin-top: 36px;
 }
-.agenda-status { margin: 12px 0; min-height: 1.5em; color:var(--vinho); }
-.agenda-hint { margin-top: 10px; }
-.agenda-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px; }
-.agenda-card { background:#fffaf4; border:1px solid var(--borda); border-radius:14px; padding:16px; }
-.agenda-profile { min-width:0; }
-.agenda-card h3 { color:var(--vinho); padding:4px 0; }
-.agenda-badge { width:fit-content; background:var(--rosa); color:var(--vinho); padding:4px 10px; border-radius:16px; font-size:.82rem; font-weight:700; }
-.agenda-booking-form { display:grid; gap:8px; margin:12px 0 4px; }
-.agenda-actions { margin-top:10px; }
-.agenda-slots { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
-.agenda-slot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--borda); border-radius:10px; padding:8px 12px; }
+
+.agenda-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    color: var(--vinho);
+}
+
+.agenda-section > p {
+    color: var(--texto-suave);
+    margin-top: 4px;
+    font-size: 0.94rem;
+}
+
+.agenda-titlebar,
+.agenda-fields,
+.agenda-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+}
+
+.agenda-titlebar {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.agenda-fields {
+    margin: 18px 0 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-md);
+    background: var(--branco);
+    box-shadow: var(--shadow-xs);
+}
+
+.agenda-fields label,
+.agenda-booking-form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--escuro);
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
+.agenda-fields :is(input, select),
+.agenda-booking-form :is(input, select) {
+    background: var(--creme-claro);
+    color: var(--escuro);
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 11px;
+    padding: 10px 14px;
+    min-height: 46px;
+    font: inherit;
+    font-size: 0.92rem;
+    max-width: 100%;
+    min-width: 0;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.agenda-fields :is(input, select):focus,
+.agenda-booking-form :is(input, select):focus {
+    outline: none;
+    border-color: var(--vinho);
+    background: var(--branco);
+    box-shadow: 0 0 0 4px var(--foco);
+}
+
+.agenda-status {
+    margin: 18px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--vinho);
+    background: var(--vinho-tint);
+    color: var(--vinho);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.agenda-status:empty {
+    display: none;
+}
+
+.agenda-login-card {
+    margin-top: 20px;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--borda);
+    background: var(--branco);
+    box-shadow: var(--shadow-sm);
+    max-width: 520px;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+}
+
+.agenda-login-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--vinho);
+}
+
+.agenda-login-card p {
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+}
+
+.agenda-empty-card {
+    padding: 28px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--borda-forte);
+    background: var(--creme-claro);
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+.agenda-empty-card a {
+    font-weight: 700;
+}
+
+.agenda-hint {
+    margin-top: 14px;
+}
+
+.agenda-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 18px;
+}
+
+.agenda-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.agenda-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.agenda-profile {
+    min-width: 0;
+}
+
+.agenda-card h3 {
+    font-family: var(--font-display);
+    color: var(--vinho);
+    font-size: 1.3rem;
+    padding: 2px 0;
+}
+
+.agenda-card > p:not(.agenda-badge) {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.agenda-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    background: var(--rosa-suave);
+    color: var(--vinho);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.agenda-badge[data-status="pending"] {
+    background: var(--alerta-bg);
+    color: var(--alerta-fg);
+}
+
+.agenda-badge[data-status="confirmed"] {
+    background: var(--sucesso-bg);
+    color: var(--sucesso-fg);
+}
+
+.agenda-badge[data-status="declined"],
+.agenda-badge[data-status="cancelled"],
+.agenda-badge[data-status="expired"] {
+    background: rgba(89, 29, 59, 0.08);
+    color: var(--texto-suave);
+}
+
+.agenda-booking-form {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+}
+
+.agenda-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.agenda-slots {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 10px;
+}
+
+.agenda-slot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--branco);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-xs);
+}

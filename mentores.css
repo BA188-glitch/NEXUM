@@ -1,74 +1,186 @@
-.mentores-cabecalho [aria-current="page"] { font-weight: 700; text-decoration: underline; }
+/* ==========================================================================
+   NEXUM — Diretório de Mentores (construído sobre css/global.css)
+   ========================================================================== */
+
 .mentores-pagina {
-    width: min(1100px, calc(100% - 40px));
+    width: min(var(--container), calc(100% - 48px));
     margin: 0 auto;
-    padding: 12px 0 44px;
+    padding: 28px 0 64px;
 }
+
 .mentores-abertura {
-    padding: clamp(24px, 5vw, 58px);
-    border-radius: 24px;
-    background: var(--vinho);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 4.8vw, 56px);
+    border-radius: var(--radius-xl);
+    background:
+        radial-gradient(ellipse at 88% 18%, rgba(248, 184, 50, 0.2), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(164, 90, 119, 0.34), transparent 58%),
+        linear-gradient(135deg, var(--vinho) 0%, var(--vinho-profundo) 100%);
     color: var(--creme);
+    box-shadow: var(--shadow-wine);
 }
-.mentores-selo { color: #ffd676; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
-.mentores-abertura h1 { margin: .24em 0 .36em; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
-.mentores-abertura > p:not(.mentores-selo), .mentores-proximo p { max-width: 62ch; }
-.mentores-abertura .botao { margin-top: 18px; }
-.mentores-abertura :focus-visible { outline-color: #ffd676; }
-.mentores-lista { margin-top: 28px; scroll-margin-top: 12px; }
-.mentores-lista h2, .mentores-proximo h2 { color: var(--vinho); }
+
+.mentores-abertura h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--creme);
+    margin: 16px 0 12px;
+    font-size: clamp(2.05rem, 4.6vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.mentores-abertura > p:not(.mentores-selo) {
+    max-width: 60ch;
+    color: rgba(251, 244, 233, 0.85);
+    font-size: 1rem;
+}
+
+.mentores-abertura .botao {
+    margin-top: 22px;
+}
+
+.mentores-lista {
+    margin-top: 40px;
+    scroll-margin-top: 90px;
+}
+
+.mentores-lista h2,
+.mentores-proximo h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--vinho);
+}
+
 .mentores-aviso {
-    margin: 8px 0 16px;
-    padding: 10px 14px;
-    border-left: 3px solid var(--vinho);
-    border-radius: 4px;
-    background: #591d3b0a;
+    margin: 12px 0 20px;
+    padding: 13px 16px;
+    border-left: 4px solid var(--vinho);
+    border-radius: 10px;
+    background: var(--vinho-tint);
+    color: var(--vinho);
+    font-size: 0.9rem;
+    font-weight: 500;
 }
+
 .mentores-grade {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
+
 .mentor-card {
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--borda);
-    border-radius: 17px;
-    background: #fffaf4;
+    border-radius: var(--radius-lg);
+    background: var(--branco);
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
 }
-.mentor-retrato { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center; }
-.mentor-card-conteudo { padding: 17px; }
-.mentor-card-area { color: var(--vinho); font-weight: 700; font-size: .8rem; }
-.mentor-card h3 { margin: 2px 0 8px; color: var(--vinho); font-size: 1.45rem; }
-.mentor-tags, .mentores-acoes {
+
+.mentor-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--borda-forte);
+    box-shadow: var(--shadow-md);
+}
+
+.mentor-retrato {
+    display: block;
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.mentor-card-conteudo {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 22px;
+}
+
+.mentor-card-area {
+    display: inline-flex;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--vinho-tint);
+    color: var(--vinho);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mentor-card h3 {
+    font-family: var(--font-display);
+    margin: 10px 0 8px;
+    color: var(--vinho);
+    font-size: 1.45rem;
+    font-weight: 600;
+}
+
+.mentor-card p {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.mentor-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
     list-style: none;
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     padding: 0;
 }
+
 .mentor-tags li {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #ebced8;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--rosa-suave);
     color: var(--vinho);
-    font-size: .8rem;
+    font-size: 0.78rem;
     font-weight: 700;
 }
+
 .mentores-proximo {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-top: 30px;
-    padding: clamp(18px, 4vw, 30px);
+    gap: 20px;
+    margin-top: 44px;
+    padding: clamp(24px, 4vw, 36px);
     border: 1px solid var(--borda);
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
+    background: var(--branco);
+    box-shadow: var(--shadow-sm);
 }
-.mentores-acoes { margin: 0; }
-.mentores-rodape { padding: 18px max(20px, calc((100% - 1100px) / 2)); border-top: 1px solid var(--borda); }
+
+.mentores-proximo p {
+    margin-top: 6px;
+    max-width: 58ch;
+    color: var(--texto-suave);
+}
+
+.mentores-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .mentores-pagina {
+        width: calc(100% - 32px);
+        padding: 20px 0 48px;
+    }
+}

@@ -3,23 +3,136 @@ const role = { "form-cadastro-aluno": "aluno", "form-cadastro-mentor": "mentor" 
 const button = form.querySelector('button[type="submit"]');
 const status = document.querySelector("#cadastro-auth-status");
 const get = prefix => document.getElementById(prefix + "-" + role);
-const name = get("nome");
-const email = get("email");
-const password = get("senha");
-const confirmation = get("confirmar-senha");
+
+const nameInput = get("nome");
+const emailInput = get("email");
+const passwordInput = get("senha");
+const confirmationInput = get("confirmar-senha");
+const photoInput = get("foto");
+const levelSelect = document.getElementById("nivel-formacao");
+const courseInput = get("curso");
+const institutionInput = get("instituicao");
+const bioInput = get("bio");
+const availabilitySelect = get("disponibilidade");
+
+const previewPhoto = document.getElementById("preview-foto");
+const previewName = document.getElementById("preview-nome");
+const previewSub = document.getElementById(role === "aluno" ? "preview-escolaridade" : "preview-curso");
+const previewTags = document.getElementById("preview-tags");
+const previewBio = document.getElementById("preview-bio");
+const previewTurn = document.getElementById("preview-turno");
+const charsLeft = document.getElementById("chars-restantes");
+
+const defaultAvatar = previewPhoto?.src || "";
+const turnLabels = {
+    manha: "Manhã · 08h às 12h",
+    tarde: "Tarde · 13h às 18h",
+    noite: "Noite · 18h às 22h",
+    fds: "Finais de semana",
+    flexivel: "Horário flexível"
+};
+
+function updatePreview() {
+    if (previewName && nameInput) {
+        previewName.textContent = nameInput.value.trim() || "Seu Nome Aqui";
+    }
+
+    if (previewSub) {
+        if (role === "aluno") {
+            const levelText = levelSelect?.selectedOptions?.[0]?.value
+                ? levelSelect.selectedOptions[0].textContent.trim()
+                : "Escolaridade";
+            const schoolText = institutionInput?.value.trim() || "Instituição";
+            previewSub.textContent = `${levelText} · ${schoolText}`;
+        } else {
+            const courseText = courseInput?.value.trim() || "Seu Curso";
+            const instText = institutionInput?.value.trim() || "Sua Instituição";
+            previewSub.textContent = `${courseText} · ${instText}`;
+        }
+    }
+
+    if (previewTags) {
+        const checked = Array.from(form.querySelectorAll('input[name="materias"]:checked'))
+            .map(item => item.value);
+        previewTags.replaceChildren();
+        const items = checked.length ? checked : ["Selecione matérias"];
+        for (const label of items) {
+            const chip = document.createElement("span");
+            chip.className = "tag";
+            chip.textContent = label;
+            previewTags.append(chip);
+        }
+    }
+
+    if (previewBio && bioInput) {
+        const fallback = role === "aluno"
+            ? "Sua descrição aparecerá aqui para os mentores conhecerem seus objetivos de aprendizagem."
+            : "Sua descrição aparecerá aqui para os alunos conhecerem seu estilo de mentoria.";
+        previewBio.textContent = bioInput.value.trim() || fallback;
+
+        if (charsLeft) {
+            const max = Number(bioInput.getAttribute("maxlength")) || 180;
+            const remaining = Math.max(0, max - bioInput.value.length);
+            charsLeft.textContent = String(remaining);
+            charsLeft.closest(".contador-caracteres")?.classList.toggle("is-low", remaining <= 25);
+        }
+    }
+
+    if (previewTurn && availabilitySelect) {
+        previewTurn.textContent = turnLabels[availabilitySelect.value] || "Noite · 18h às 22h";
+    }
+}
+
+function updatePhotoPreview() {
+    if (!previewPhoto || !photoInput) return;
+    const raw = photoInput.value.trim();
+    if (!raw) {
+        previewPhoto.src = defaultAvatar;
+        return;
+    }
+    try {
+        const parsed = new URL(raw);
+        if (parsed.protocol === "https:") {
+            previewPhoto.src = parsed.href;
+        } else {
+            previewPhoto.src = defaultAvatar;
+        }
+    } catch {
+        previewPhoto.src = defaultAvatar;
+    }
+}
+
+if (previewPhoto) {
+    previewPhoto.addEventListener("error", () => {
+        if (previewPhoto.src !== defaultAvatar) previewPhoto.src = defaultAvatar;
+    });
+}
+
+form.addEventListener("input", updatePreview);
+form.addEventListener("change", updatePreview);
+photoInput?.addEventListener("change", updatePhotoPreview);
+photoInput?.addEventListener("blur", updatePhotoPreview);
+updatePreview();
+
+const successModal = document.getElementById("modal-sucesso");
+const closeSuccessBtn = document.getElementById("btn-fechar-sucesso");
+closeSuccessBtn?.addEventListener("click", () => {
+    successModal?.close();
+    window.location.assign("./index.html");
+});
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled || !form.reportValidity()) return;
 
-    if (!name.value.trim()) {
+    if (!nameInput.value.trim()) {
         status.textContent = "Informe seu nome.";
-        name.focus();
+        nameInput.focus();
         return;
     }
-    if (password.value !== confirmation.value) {
+    if (passwordInput.value !== confirmationInput.value) {
         status.textContent = "As senhas não coincidem.";
-        confirmation.focus();
+        confirmationInput.focus();
         return;
     }
     if (!form.querySelector('input[name="materias"]:checked')) {
@@ -33,9 +146,9 @@ form.addEventListener("submit", async (event) => {
     try {
         const { supabase } = await import("./supabase-client.js");
         const { data, error } = await supabase.auth.signUp({
-            email: email.value.trim(),
-            password: password.value,
-            options: { data: { nome: name.value.trim(), tipo_perfil: role } }
+            email: emailInput.value.trim(),
+            password: passwordInput.value,
+            options: { data: { nome: nameInput.value.trim(), tipo_perfil: role } }
         });
         if (error) {
             const messages = {
@@ -56,8 +169,8 @@ form.addEventListener("submit", async (event) => {
             status.textContent = "O Supabase não retornou uma conta. Tente novamente.";
             return;
         }
-        password.value = "";
-        confirmation.value = "";
+        passwordInput.value = "";
+        confirmationInput.value = "";
         if (data.session) {
             status.textContent = "Conta criada. Abrindo o início...";
             window.location.assign("./index.html");

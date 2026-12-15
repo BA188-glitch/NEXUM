@@ -144,7 +144,9 @@ function renderBooking(booking) {
   const card = el('article', '', 'agenda-card');
   const labels = {pending:'Aguardando aceite',confirmed:'Confirmada',declined:'Recusada',cancelled:'Cancelada'};
   const label = booking.status === 'pending' && past ? 'Horário expirado' : labels[booking.status];
-  card.append(el('p', label, 'agenda-badge'), el('h3', booking.subject),
+  const badge = el('p', label, 'agenda-badge');
+  badge.dataset.status = booking.status === 'pending' && past ? 'expired' : booking.status;
+  card.append(badge, el('h3', booking.subject),
     el('p', dateFormat.format(new Date(booking.starts_at)) + ' · horário de Brasília'),
     el('p', booking.is_mentor ? 'Pedido #' + booking.id.slice(0,8) : 'Mentor: ' + booking.mentor_name));
   const actions = el('div', '', 'agenda-actions');
@@ -236,6 +238,11 @@ async function showSession(session) {
 }
 if (catalog) {
   for (const subject of subjects) $('mentor-filter-subject').append(option(subject, subject));
+  const initialSubject = new URLSearchParams(window.location.search).get('materia');
+  if (initialSubject && subjects.includes(initialSubject)) {
+    $('mentor-filter-subject').value = initialSubject;
+    activeFilter = { p_subject: initialSubject, p_date: null };
+  }
   catalog.addEventListener('submit', event => {
     event.preventDefault();
     activeFilter = {

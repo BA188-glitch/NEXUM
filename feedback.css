@@ -1,402 +1,237 @@
+/* ==========================================================================
+   NEXUM — Central de Feedback (construído sobre css/global.css)
+   ========================================================================== */
 
-:root {
-    --vinho: #591D3B;
-    --creme: #FBF4E9;
-    --rosa: #EBCED8;
-    --amarelo: #F8B832;
-    --escuro: #1A0A12;
-    --borda: #591d3b26;
+.feedback-main {
+    width: min(820px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 68px;
 }
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: var(--creme);
-    color: var(--escuro);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-h1,
-h2,
-p {
-    margin: 0;
-}
-
-a {
-    color: var(--vinho);
-    text-underline-offset: 4px;
-}
-
-:focus-visible {
-    outline: 3px solid var(--vinho);
-    outline-offset: 4px;
-}
-
-/* Cabeçalho */
-
-.feedback-cabecalho {
-    position: relative;
-    padding: 48px 24px;
-    text-align: center;
-    background: var(--vinho);
+.feedback-hero {
+    padding: clamp(28px, 4.5vw, 48px);
+    border-radius: var(--radius-xl);
+    background:
+        radial-gradient(ellipse at 90% 15%, rgba(248, 184, 50, 0.2), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(164, 90, 119, 0.34), transparent 58%),
+        linear-gradient(135deg, var(--vinho) 0%, var(--vinho-profundo) 100%);
     color: var(--creme);
-}
-
-.feedback-cabecalho .logo {
-    display: flex;
-    width: fit-content;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 auto 18px;
-    color: var(--creme);
-    text-decoration: none;
-}
-
-.feedback-cabecalho .logo img {
-    display: block;
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-}
-
-.feedback-cabecalho .logo span {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1.3px;
-}
-
-.feedback-cabecalho h1 {
-    font-size: clamp(30px, 4vw, 42px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-    margin-bottom: 12px;
-}
-
-.feedback-cabecalho p {
-    font-size: 15px;
-    color: #fbf4e9d9;
-}
-
-.feedback-voltar {
-    position: absolute;
-    top: 24px;
-    right: 32px;
-}
-
-.feedback-voltar a {
-    color: var(--creme);
-    font-size: 14px;
-    text-decoration: none;
-    border-bottom: 1px solid #fbf4e9a6;
-    padding-bottom: 3px;
-    transition: opacity .2s;
-}
-
-.feedback-voltar a:hover {
-    opacity: .75;
-}
-
-/* Conteúdo principal */
-
-main {
-    width: min(760px, calc(100% - 40px));
-    margin: 48px auto;
-}
-
-.feedback-container {
-    padding: 36px;
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    background: white;
-}
-
-.feedback-container h2 {
-    color: var(--vinho);
-    font-size: 28px;
-    line-height: 1.2;
-    letter-spacing: -.8px;
+    box-shadow: var(--shadow-wine);
     margin-bottom: 28px;
 }
 
-/* Formulário */
+.feedback-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--creme);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.1;
+    margin: 14px 0 10px;
+}
+
+.feedback-hero p {
+    color: rgba(251, 244, 233, 0.85);
+    max-width: 54ch;
+}
+
+.feedback-container {
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-xl);
+    background: var(--branco);
+    box-shadow: var(--shadow-md);
+}
+
+.feedback-container h2 {
+    font-family: var(--font-display);
+    color: var(--vinho);
+    font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+    font-weight: 600;
+    margin-bottom: 24px;
+}
 
 #feedback-form {
     display: grid;
-    gap: 22px;
+    gap: 20px;
 }
 
 .form-group {
     display: grid;
-    gap: 8px;
+    gap: 7px;
 }
 
 .form-group > label,
 fieldset > legend {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 700;
     color: var(--escuro);
 }
 
-fieldset {
+.feedback-container fieldset {
     min-width: 0;
     margin: 0;
     padding: 20px;
     border: 1px solid var(--borda);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
+    background: var(--creme-claro);
 }
 
-fieldset legend {
-    padding: 0 8px;
+.feedback-container fieldset legend {
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--vinho-tint);
     color: var(--vinho);
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 800;
 }
 
-.form-group input:not([type="checkbox"]):not([type="radio"]),
+.fieldset-duplo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 .form-group select,
 .form-group textarea {
     width: 100%;
     min-width: 0;
+    min-height: 48px;
     padding: 12px 14px;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-    background: white;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 12px;
+    background: var(--branco);
     color: var(--escuro);
     font: inherit;
-}
-
-.form-group input:not([type="checkbox"]):not([type="radio"]),
-.form-group select {
-    min-height: 46px;
+    font-size: 0.94rem;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .form-group textarea {
+    min-height: 132px;
     resize: vertical;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #705a65;
-    opacity: .8;
+.form-group input:not([type="checkbox"]):not([type="radio"]):focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--vinho);
+    box-shadow: 0 0 0 4px var(--foco);
 }
 
-/* Informações pessoais */
-
-fieldset:not(.rating) {
-    display: grid;
-    gap: 16px;
-}
-
-fieldset:not(.rating) .form-group {
-    display: grid;
-    gap: 8px;
-}
-
-/* Avaliação */
-
+/* Avaliação em cartões clicáveis */
 .rating {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 20px;
-}
-
-.rating legend {
-    margin-bottom: 12px;
+    gap: 10px;
 }
 
 .rating label {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 14px;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: var(--radius-pill);
+    background: var(--branco);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--escuro);
     cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.rating label:hover {
+    border-color: var(--vinho);
+    background: var(--vinho-tint);
+}
+
+.rating label:has(input:checked) {
+    border-color: var(--vinho);
+    background: var(--vinho);
+    color: var(--creme);
 }
 
 .rating input {
-    accent-color: var(--vinho);
+    accent-color: var(--amarelo);
     width: 16px;
     height: 16px;
     margin: 0;
 }
 
-/* Anexos */
-
+/* Upload de arquivo */
 input[type="file"] {
     width: 100%;
     padding: 10px;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-    background: white;
-    color: var(--escuro);
-    font: inherit;
+    border: 1.5px dashed var(--borda-forte);
+    border-radius: 12px;
+    background: var(--creme-claro);
+    color: var(--texto-suave);
+    font-size: 0.88rem;
 }
 
 input[type="file"]::file-selector-button {
     margin-right: 14px;
-    padding: 10px 16px;
-    border: 1px solid var(--vinho);
-    border-radius: 7px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
     background: var(--vinho);
     color: var(--creme);
-    font: 600 13px Arial, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color .2s;
+    transition: background-color 0.2s var(--ease);
 }
 
 input[type="file"]::file-selector-button:hover {
-    background: #3f1429;
+    background: var(--vinho-escuro);
 }
 
-/* Privacidade */
-
+/* Checkbox privacidade */
 .form-group > label:has(input[type="checkbox"]) {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--texto-suave);
+    font-size: 0.88rem;
     line-height: 1.5;
     cursor: pointer;
 }
 
 input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    margin: 3px 0 0;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
     flex-shrink: 0;
     accent-color: var(--vinho);
 }
 
-.form-group p {
-    color: #705a65;
-    font-size: 13px;
-}
-
-/* Botões */
-
 .form-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
-.form-actions button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 10px 20px;
-    border: 1px solid var(--vinho);
-    border-radius: 9px;
-    background: transparent;
-    color: var(--vinho);
-    font: 600 13px/1.4 Arial, sans-serif;
-    cursor: pointer;
-    transition: background-color .2s;
-}
-
-.form-actions button[type="submit"] {
-    background: var(--vinho);
-    color: var(--creme);
-}
-
-.form-actions button[type="submit"]:hover {
-    background: #3f1429;
-}
-
-.form-actions button[type="reset"]:hover {
-    background: #591d3b09;
-}
-
-/* Retorno do sistema */
-
-#feedback-status {
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-#feedback-status:empty {
-    display: none;
-}
-
-/* Rodapé */
-
-footer {
-    border-top: 1px solid var(--borda);
-    padding: 28px 32px;
-    text-align: center;
-    font-size: 13px;
-    color: #705a65;
-}
-
-/* Responsividade */
-
-@media(max-width: 600px) {
-    .feedback-cabecalho {
-        padding: 76px 20px 36px;
-    }
-
-    .feedback-voltar {
-        top: 20px;
-        right: 20px;
-    }
-
-    .feedback-voltar a {
-        font-size: 12px;
-    }
-
-    .feedback-cabecalho .logo img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .feedback-cabecalho .logo span {
-        font-size: 22px;
-    }
-
-    main {
+@media (max-width: 640px) {
+    .feedback-main {
         width: calc(100% - 32px);
-        margin: 28px auto;
+        padding: 20px 0 48px;
     }
 
-    .feedback-container {
-        padding: 24px 18px;
-    }
-
-    .feedback-container h2 {
-        font-size: 25px;
-    }
-
-    fieldset {
-        padding: 16px;
-    }
-
-    .rating {
-        flex-direction: column;
-        gap: 12px;
+    .fieldset-duplo {
+        grid-template-columns: 1fr;
     }
 
     .form-actions {
-        flex-direction: column;
+        flex-direction: column-reverse;
     }
 
-    .form-actions button {
+    .form-actions .botao {
         width: 100%;
-    }
-
-    footer {
-        padding: 24px 20px;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    .form-actions button,
-    .feedback-voltar a,
-    input[type="file"]::file-selector-button {
-        transition: none;
     }
 }

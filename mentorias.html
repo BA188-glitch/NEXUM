@@ -3,53 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minhas mentorias | Nexum</title>
-    <link rel="stylesheet" href="home.css">
+    <title>Minhas mentorias | NEXUM</title>
+    <meta name="description" content="Acompanhe seus pedidos, horários disponíveis e sessões confirmadas na Nexum.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="mentores.css">
     <link rel="stylesheet" href="mentorias.css">
+    <script type="module" src="home-session.js"></script>
     <script type="module" src="mentorias.js"></script>
 </head>
 <body>
-    <header class="cabecalho mentores-cabecalho">
-        <a class="logo" href="index.html" aria-label="Nexum, início">
-            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span>
-        </a>
-        <nav class="menu-principal" aria-label="Menu principal">
-            <a href="index.html">Início</a>
-            <a href="Cursos.html">Cursos</a>
-            <a href="mentores.html">Mentores</a>
-            <a href="mentorias.html" aria-current="page">Minhas mentorias</a>
-            <a href="Chat.html">Conversas</a>
-        </nav>
-    </header>
-    <main class="mentores-pagina">
+    <a class="skip-link" href="#agenda-principal">Ir para a agenda</a>
+
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a class="logo" href="index.html" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="Cursos.html">Cursos</a>
+                <a href="mentores.html">Mentores</a>
+                <a href="mentorias.html" aria-current="page">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+            </nav>
+
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
+            </div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
+
+    <p class="status-conta" id="status-conta" role="status"></p>
+
+    <main class="mentores-pagina" id="agenda-principal">
         <section class="mentores-abertura" aria-labelledby="agenda-title">
-            <p class="mentores-selo">NEXUM / AGENDA</p>
+            <span class="selo-editorial sobre-escuro">Nexum · Agenda</span>
             <h1 id="agenda-title">Minhas mentorias</h1>
-            <p>Acompanhe os pedidos, veja os horários confirmados e entre na sessão pelo Meet. Todos os horários estão no fuso de Brasília.</p>
+            <p>Acompanhe seus pedidos, confirme horários e entre na sessão pelo Google Meet. Todos os horários seguem o fuso de Brasília.</p>
         </section>
+
         <p class="agenda-status" id="agenda-status" role="status">Carregando a agenda...</p>
-        <div id="agenda-login" hidden><a class="botao vinho" href="entrar.html">Entrar na Nexum</a></div>
+
+        <div id="agenda-login" class="agenda-login-card" hidden>
+            <h2>Entre para acessar sua agenda</h2>
+            <p>Faça login com sua conta de estudante ou mentor para consultar seus pedidos e horários confirmados.</p>
+            <a class="botao vinho" href="entrar.html">Entrar na Nexum <span aria-hidden="true">→</span></a>
+        </div>
+
         <div id="agenda-account" hidden>
+            <p><a class="botao contorno" href="perfil-mentoria.html">Meu perfil de mentoria</a></p>
             <section class="agenda-section" id="mentor-availability" aria-labelledby="slots-title" hidden>
                 <h2 id="slots-title">Meus horários disponíveis</h2>
-                <p>Abra horários de 30 minutos para receber pedidos de mentoria.</p>
+                <p>Abra janelas de 30 minutos para receber pedidos de mentoria de estudantes.</p>
                 <form class="agenda-fields" id="slot-form">
-                    <label for="slot-start">Data e hora de Brasília<input id="slot-start" type="datetime-local" step="1800" required></label>
+                    <label for="slot-start">
+                        Data e hora (Brasília)
+                        <input id="slot-start" type="datetime-local" step="1800" required>
+                    </label>
                     <button class="botao vinho" type="submit" data-agenda-action>Disponibilizar horário</button>
                 </form>
                 <ul id="mentor-slots" class="agenda-slots"></ul>
             </section>
+
             <section class="agenda-section" aria-labelledby="bookings-title">
                 <div class="agenda-titlebar">
                     <h2 id="bookings-title">Pedidos e sessões</h2>
-                    <button class="botao contorno" type="button" id="agenda-refresh">Atualizar agenda</button>
+                    <button class="botao contorno pequeno" type="button" id="agenda-refresh">Atualizar agenda</button>
                 </div>
-                <p id="agenda-empty" hidden>Você ainda não tem pedidos. <a href="mentores.html#perfis">Buscar mentores</a>.</p>
+                <p id="agenda-empty" class="agenda-empty-card" hidden>Você ainda não tem pedidos de mentoria. <a href="mentores.html#perfis">Buscar mentores disponíveis →</a></p>
                 <div class="agenda-cards" id="agenda-list"></div>
             </section>
         </div>
     </main>
-    <footer class="mentores-rodape"><a href="index.html">Voltar ao início</a></footer>
+
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
+    </footer>
 </body>
 </html>

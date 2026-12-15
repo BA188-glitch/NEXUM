@@ -4,66 +4,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Central de Feedback</title>
-
+    <title>Central de Feedback | NEXUM</title>
+    <meta name="description" content="Envie sugestões, elogios ou relatos de usabilidade para aprimorarmos a plataforma Nexum.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="feedback.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#feedback-principal">Ir para o formulário de feedback</a>
 
-    <header class="feedback-cabecalho">
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a href="index.html" class="logo" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
 
-        <nav class="feedback-voltar" aria-label="Navegação principal">
-            <a href="index.html">Voltar ao início</a>
-        </nav>
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="Cursos.html">Cursos</a>
+                <a href="mentores.html">Mentores</a>
+                <a href="mentorias.html">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+            </nav>
 
-        <a href="index.html" class="logo" aria-label="Nexum, início">
-            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44">
-            <span>nexum</span>
-        </a>
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
+            </div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
 
-        <h1>Central de Feedback</h1>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
 
-        <p>Sua opinião é importante para melhorarmos nossa plataforma.</p>
+    <p class="status-conta" id="status-conta" role="status"></p>
 
-    </header>
-
-    <main>
+    <main class="feedback-main" id="feedback-principal">
+        <section class="feedback-hero" aria-labelledby="titulo-central-feedback">
+            <span class="selo-editorial sobre-escuro">Nexum · Escuta ativa</span>
+            <h1 id="titulo-central-feedback">Central de Feedback</h1>
+            <p>Sua opinião ajuda nossa equipe a evoluir a plataforma e tornar as mentorias ainda mais acolhedoras.</p>
+        </section>
 
         <section class="feedback-container">
-
             <h2>Envie seu feedback</h2>
 
-            <form id="feedback-form" action="/api/feedback" method="POST" enctype="multipart/form-data">
-
-                <!-- Identificação -->
-
-                <fieldset>
-
-                    <legend>Informações pessoais</legend>
+            <form id="feedback-form" data-static-form="feedback" data-status-target="feedback-status">
+                <fieldset class="fieldset-duplo">
+                    <legend>Informações pessoais (opcional)</legend>
 
                     <div class="form-group">
                         <label for="name">Nome</label>
-                        <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name"
-                            maxlength="100">
+                        <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" maxlength="100">
                     </div>
 
                     <div class="form-group">
                         <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" placeholder="Seu e-mail" autocomplete="email">
+                        <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email">
                     </div>
-
                 </fieldset>
 
-                <!-- Categoria -->
-
                 <div class="form-group">
-
-                    <label for="category">Tipo de feedback</label>
-
+                    <label for="category">Tipo de feedback *</label>
                     <select id="category" name="category" required>
-
                         <option value="">Selecione uma categoria</option>
                         <option value="suggestion">Sugestão</option>
                         <option value="bug">Reportar um erro</option>
@@ -71,120 +82,95 @@
                         <option value="compliment">Elogio</option>
                         <option value="usability">Usabilidade</option>
                         <option value="other">Outros</option>
-
                     </select>
-
                 </div>
-
-                <!-- Avaliação -->
 
                 <fieldset class="rating">
+                    <legend>Como você avalia sua experiência? *</legend>
 
-                    <legend>Como você avalia sua experiência?</legend>
-
-                    <label>
-                        <input type="radio" name="rating" value="1" required>
-                        Muito ruim
-                    </label>
-
-                    <label>
-                        <input type="radio" name="rating" value="2">
-                        Ruim
-                    </label>
-
-                    <label>
-                        <input type="radio" name="rating" value="3">
-                        Regular
-                    </label>
-
-                    <label>
-                        <input type="radio" name="rating" value="4">
-                        Boa
-                    </label>
-
-                    <label>
-                        <input type="radio" name="rating" value="5">
-                        Excelente
-                    </label>
-
+                    <label><input type="radio" name="rating" value="1" required><span>Muito ruim</span></label>
+                    <label><input type="radio" name="rating" value="2"><span>Ruim</span></label>
+                    <label><input type="radio" name="rating" value="3"><span>Regular</span></label>
+                    <label><input type="radio" name="rating" value="4"><span>Boa</span></label>
+                    <label><input type="radio" name="rating" value="5"><span>Excelente</span></label>
                 </fieldset>
 
-                <!-- Assunto -->
-
                 <div class="form-group">
-
-                    <label for="subject">Assunto</label>
-
-                    <input type="text" id="subject" name="subject" maxlength="100" placeholder="Resuma seu feedback"
-                        required>
-
+                    <label for="subject">Assunto *</label>
+                    <input type="text" id="subject" name="subject" maxlength="100" placeholder="Resuma seu feedback em poucas palavras" required>
                 </div>
 
-                <!-- Mensagem -->
-
                 <div class="form-group">
-
-                    <label for="message">Descrição do feedback</label>
-
-                    <textarea id="message" name="message" rows="6" minlength="10" maxlength="2000"
-                        placeholder="Descreva sua experiência..." required></textarea>
-
+                    <label for="message">Descrição do feedback *</label>
+                    <textarea id="message" name="message" rows="5" minlength="10" maxlength="2000" placeholder="Descreva sua experiência ou sugestão com detalhes..." required></textarea>
                 </div>
 
-                <!-- Anexos -->
-
                 <div class="form-group">
-
-                    <label for="attachment">
-                        Anexar imagem ou documento (opcional)
-                    </label>
-
+                    <label for="attachment">Anexar imagem ou documento (opcional)</label>
                     <input type="file" id="attachment" name="attachment" accept=".png,.jpg,.jpeg,.pdf">
-
                 </div>
 
-                <!-- Privacidade -->
-
                 <div class="form-group">
-
                     <label>
                         <input type="checkbox" name="allow_contact" value="true">
-
-                        Autorizo o contato para esclarecimentos
-                        sobre este feedback.
+                        <span>Autorizo o contato para esclarecimentos sobre este feedback.</span>
                     </label>
-
                 </div>
-
-                <!-- Botões -->
 
                 <div class="form-actions">
-
-                    <button type="reset">
-                        Limpar formulário
-                    </button>
-
-                    <button type="submit">
-                        Enviar feedback
-                    </button>
-
+                    <button type="reset" class="botao contorno">Limpar formulário</button>
+                    <button type="submit" class="botao vinho">Enviar feedback <span aria-hidden="true">→</span></button>
                 </div>
 
-                <!-- Retorno do sistema -->
-
-                <div id="feedback-status" role="status" aria-live="polite">
-                </div>
-
+                <div id="feedback-status" class="aviso-status" role="status" aria-live="polite"></div>
             </form>
-
         </section>
-
     </main>
 
-    <footer>
-        <p>Central de Feedback — Todos os direitos reservados.</p>
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
     </footer>
 
+    <script type="module" src="./home-session.js"></script>
+    <script type="module" src="./form-feedback.js"></script>
 </body>
 
 </html>

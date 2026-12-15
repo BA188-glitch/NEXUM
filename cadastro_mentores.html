@@ -1,71 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro | Mentores</title>
-   
+    <title>Cadastro de Mentor | NEXUM</title>
+    <meta name="description" content="Torne-se mentor voluntário na Nexum, compartilhe conhecimento e apoie estudantes.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="cadastros.css">
 </head>
-<body class="pagina-cadastro">
 
-    <header class="topo-navegacao">
-        <a class="marca-cadastro" href="index.html" aria-label="Nexum, início"><img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span></a>
-        <nav aria-label="Navegação do cadastro"><a href="index.html">Voltar ao início</a><a class="acesso-conta" href="entrar.html">Já tenho uma conta</a></nav>
-    </header>
+<body class="pagina-cadastro">
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a class="logo" href="index.html" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
+
+            <nav class="cadastro-nav-links" aria-label="Navegação do cadastro">
+                <a class="botao contorno pequeno" href="cadastro_alunos.html">Sou aluno</a>
+                <a class="botao contorno pequeno" href="index.html">Voltar ao início</a>
+                <a class="botao vinho pequeno" href="entrar.html">Já tenho conta</a>
+            </nav>
+        </header>
+    </div>
+
     <section class="boas-vindas" aria-labelledby="titulo-boas-vindas">
-        <div><span class="selo-cadastro">NINGUÉM APRENDERÁ SOZINHO</span><h2 id="titulo-boas-vindas">Seu conhecimento pode<br>transformar uma trajetória.</h2><p>Compartilhe experiências. Esclareça dúvidas. Ajude alguém a ir além.</p></div>
-        <div class="conexoes-cadastro" aria-hidden="true"><svg viewBox="0 0 320 140" fill="none"><path d="M20 100C100 100 110 15 160 65S245 110 300 30"/><path d="M20 100C130 145 210 0 300 30"/><circle cx="20" cy="100" r="7"/><circle cx="160" cy="65" r="12"/><circle cx="300" cy="30" r="7"/></svg><span>Ensinar também é aprender.</span></div>
+        <div>
+            <span class="selo-editorial sobre-escuro">Mentoria Voluntária</span>
+            <h2 id="titulo-boas-vindas">Seu conhecimento pode<br>transformar uma trajetória.</h2>
+            <p>Compartilhe experiências, esclareça dúvidas e ajude estudantes a descobrirem novas possibilidades.</p>
+        </div>
+        <div class="conexoes-cadastro" aria-hidden="true">
+            <svg viewBox="0 0 320 140" fill="none">
+                <path d="M20 100C100 100 110 15 160 65S245 110 300 30"/>
+                <path d="M20 100C130 145 210 0 300 30"/>
+                <circle cx="20" cy="100" r="7"/>
+                <circle cx="160" cy="65" r="12"/>
+                <circle cx="300" cy="30" r="7"/>
+            </svg>
+            <span>Ensinar também é aprender.</span>
+        </div>
     </section>
+
     <main class="container-cadastro">
-        
-       
         <section class="secao-formulario">
             <header class="cabecalho-form">
                 <h1>Torne-se um Mentor Voluntário</h1>
-                <p>Ajude estudantes do ensino médio, compartilhe conhecimento e acumule horas complementares certificadas.</p>
+                <p>Ajude estudantes do ensino médio, compartilhe conhecimento e acompanhe em tempo real a prévia do seu perfil.</p>
             </header>
 
             <form id="form-cadastro-mentor" method="post">
-                
-                
                 <fieldset class="grupo-campos">
                     <legend>1. Seus Dados</legend>
 
                     <div class="campo">
-                        <label for="nome-mentor">Nome Completo *</label>
-                        <input type="text" id="nome-mentor" name="nome" placeholder="Ex: Lucas Andrade" required>
+                        <label for="nome-mentor">Nome completo *</label>
+                        <input type="text" id="nome-mentor" name="nome" placeholder="Ex: Lucas Andrade" autocomplete="name" required>
                     </div>
 
                     <div class="campo-duplo">
                         <div class="campo">
                             <label for="email-mentor">E-mail *</label>
-                            <input type="email" id="email-mentor" name="email" placeholder="lucas@universidade.edu.br" required>
+                            <input type="email" id="email-mentor" name="email" placeholder="lucas@universidade.edu.br" autocomplete="email" required>
                         </div>
                         <div class="campo">
-                            <label for="whatsapp-mentor">WhatsApp</label>
-                            <input type="text" id="whatsapp-mentor" name="contato" placeholder="(11) 99999-9999 ou @lucas">
+                            <label for="whatsapp-mentor">WhatsApp (opcional)</label>
+                            <input type="tel" id="whatsapp-mentor" name="contato" placeholder="(11) 99999-9999">
                         </div>
                     </div>
 
                     <div class="campo-duplo">
                         <div class="campo">
                             <label for="senha-mentor">Senha *</label>
-                            <input type="password" id="senha-mentor" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                            <input type="password" id="senha-mentor" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required>
                         </div>
                         <div class="campo">
-                            <label for="confirmar-senha-mentor">Confirmar Senha *</label>
-                            <input type="password" id="confirmar-senha-mentor" placeholder="Repita sua senha" minlength="8" required>
+                            <label for="confirmar-senha-mentor">Confirmar senha *</label>
+                            <input type="password" id="confirmar-senha-mentor" placeholder="Repita sua senha" autocomplete="new-password" minlength="8" required>
                         </div>
                     </div>
 
                     <div class="campo">
-                        <label for="foto-mentor">URL (opcional)</label>
+                        <label for="foto-mentor">Foto de perfil — URL HTTPS (opcional)</label>
                         <input type="url" id="foto-mentor" name="foto" placeholder="https://github.com/seu-usuario.png">
                     </div>
                 </fieldset>
 
-                
                 <fieldset class="grupo-campos">
                     <legend>2. Formação e Vínculo</legend>
 
@@ -82,74 +104,43 @@
                         </div>
 
                         <div class="campo">
-                            <label for="curso-mentor">Curso / Área *</label>
+                            <label for="curso-mentor">Curso / área *</label>
                             <input type="text" id="curso-mentor" name="curso" placeholder="Ex: Engenharia, Letras, ADS..." required>
                         </div>
                     </div>
 
                     <div class="campo">
-                        <label for="instituicao-mentor">Instituição de Ensino *</label>
+                        <label for="instituicao-mentor">Instituição de ensino *</label>
                         <input type="text" id="instituicao-mentor" name="instituicao" placeholder="Ex: USP, Fatec, IFSP..." required>
                     </div>
                 </fieldset>
 
-                
                 <fieldset class="grupo-campos">
                     <legend>3. Especialidades de Mentoria</legend>
 
                     <div class="campo">
-                        <span>Quais matérias mais se identifica? *</span>
+                        <strong>Quais matérias você tem mais afinidade para ensinar? *</strong>
+                        <p>Escolha uma ou mais disciplinas para ajudar estudantes.</p>
                         <div class="grid-checkboxes">
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Matemática">
-                                <span>Matemática</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Física">
-                                <span>Física</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Química">
-                                <span>Química</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Biologia">
-                                <span>Biologia</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Redação">
-                                <span>Redação</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Português">
-                                <span>Português</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="História">
-                                <span>História</span>
-                            </label>
-                            <label class="chip-checkbox">
-                                <input type="checkbox" name="materias" value="Programação">
-                                <span>Programação</span>
-                            </label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Matemática"><span>Matemática</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Física"><span>Física</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Química"><span>Química</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Biologia"><span>Biologia</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Redação"><span>Redação</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Português"><span>Português</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="História"><span>História</span></label>
+                            <label class="chip-checkbox"><input type="checkbox" name="materias" value="Programação"><span>Programação</span></label>
                         </div>
                     </div>
 
                     <div class="campo">
-                        <label for="bio-mentor">Como você conduz o processo de ensino? (Compartilhe sua resposta) *</label>
-                        <textarea 
-                            id="bio-mentor" 
-                            name="bio" 
-                            rows="3" 
-                            maxlength="180"
-                            placeholder="Ex: Gosto de resolver exercícios passo a passo e ajudar a destravar dúvidas para o vestibular." 
-                            required
-                        ></textarea>
+                        <label for="bio-mentor">Como você conduz suas mentorias? *</label>
+                        <textarea id="bio-mentor" name="bio" rows="3" maxlength="180" placeholder="Ex: Gosto de resolver exercícios passo a passo e ajudar a destravar dúvidas para o vestibular." required></textarea>
                         <small class="contador-caracteres"><span id="chars-restantes">180</span> caracteres restantes</small>
                     </div>
 
                     <div class="campo">
-                        <label for="disponibilidade-mentor">Disponibilidade Semanal *</label>
+                        <label for="disponibilidade-mentor">Disponibilidade semanal *</label>
                         <select id="disponibilidade-mentor" name="disponibilidade" required>
                             <option value="manha">Manhã (08h às 12h)</option>
                             <option value="tarde">Tarde (13h às 18h)</option>
@@ -160,32 +151,36 @@
                     </div>
                 </fieldset>
 
-                
                 <div class="campo-termo">
                     <label>
                         <input type="checkbox" id="aceite-termos" required>
-                        Declaro que as informações são verdadeiras para validação das minhas horas de mentoria voluntária.
+                        <span>Declaro que as informações são verdadeiras para participação voluntária na plataforma Nexum.</span>
                     </label>
                 </div>
 
-                <button type="submit" class="btn-cadastrar" disabled>Finalizar Cadastro de Mentor</button>
-            <p id="cadastro-auth-status" role="status" aria-live="polite">Carregando cadastro...</p><noscript>Ative o JavaScript para criar sua conta.</noscript><p>Este formulário cria a conta de acesso. Os demais dados de perfil ainda não são salvos. <a href="entrar.html">Já tenho conta</a>.</p></form>
+                <button type="submit" class="botao vinho btn-cadastrar" disabled>Finalizar cadastro de mentor <span aria-hidden="true">→</span></button>
+                <p id="cadastro-auth-status" role="status" aria-live="polite">Carregando cadastro...</p>
+                <noscript>Ative o JavaScript para criar sua conta.</noscript>
+                <p class="nota-privacidade">
+                    <strong>Privacidade e aprovação:</strong> este formulário cria sua conta de acesso no Supabase. A publicação no diretório de mentores depende de consentimento e aprovação administrativa. <a href="entrar.html">Já tenho conta</a>.
+                </p>
+            </form>
         </section>
 
         <aside class="coluna-preview">
             <div class="preview-sticky">
-                <span class="label-preview">👀 Pré-visualização do seu perfil</span>
-                
+                <span class="label-preview">Pré-visualização ao vivo</span>
+
                 <article class="mentor-card preview-card">
                     <div class="card-header">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23FBF4E9'/%3E%3Ccircle cx='40' cy='29' r='13' fill='%23591D3B'/%3E%3Cpath d='M14 76a26 26 0 0 1 52 0' fill='%23591D3B'/%3E%3C/svg%3E" alt="Avatar preview" id="preview-foto" class="mentor-avatar">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23FBF4E9'/%3E%3Ccircle cx='40' cy='29' r='13' fill='%23591D3B'/%3E%3Cpath d='M14 76a26 26 0 0 1 52 0' fill='%23591D3B'/%3E%3C/svg%3E" alt="Prévia do avatar" id="preview-foto" class="mentor-avatar">
                         <span class="badge-status">Novo Mentor</span>
                     </div>
 
                     <div class="card-body">
                         <h3 id="preview-nome">Seu Nome Aqui</h3>
-                        <p id="preview-curso" class="mentor-curso">Seu Curso • Sua Instituição</p>
-                        
+                        <p id="preview-curso" class="mentor-curso">Seu Curso · Sua Instituição</p>
+
                         <div class="tags-materias" id="preview-tags">
                             <span class="tag">Selecione matérias</span>
                         </div>
@@ -196,20 +191,61 @@
                     </div>
 
                     <div class="card-footer">
-                        <span>🏅 <strong>0h</strong> certificadas</span>
-                        <span id="preview-turno">🌙 Noite</span>
+                        <span><strong>0h</strong> certificadas</span>
+                        <span id="preview-turno">Noite · 18h às 22h</span>
                     </div>
                 </article>
             </div>
         </aside>
-
     </main>
 
     <dialog id="modal-sucesso">
-        <h2>🎉 Cadastro realizado!</h2>
-        <p>Bem-vindo ao time de mentores do Nexum. Seu perfil já está pronto para receber solicitações.</p>
-        <button type="button" id="btn-fechar-sucesso">Ir para Painel de Mentores</button>
+        <h2>Cadastro realizado!</h2>
+        <p>Bem-vindo ao time de mentores da Nexum. Sua conta foi criada com sucesso.</p>
+        <button type="button" id="btn-fechar-sucesso" class="botao vinho">Ir para o início</button>
     </dialog>
+
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
+    </footer>
 
     <script type="module" src="./cadastro-auth.js"></script>
 </body>

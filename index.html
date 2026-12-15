@@ -5,152 +5,318 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXUM | Ninguém aprende sozinho</title>
+    <meta name="description" content="Plataforma de mentorias voluntárias que conecta estudantes e mentores para esclarecer dúvidas e transformar trajetórias.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="home.css">
 </head>
 
 <body>
-    <header class="cabecalho">
-        <a href="index.html" class="logo" aria-label="Nexum, início"><img src="assets/logo nexum.jpeg" alt="" width="44"
-                height="44"><span>nexum</span></a>
-        <nav class="menu-principal" aria-label="Menu principal">
-            <a href="index.html" aria-current="page">Início</a>
-            <a href="Cursos.html">Cursos</a>
-            <a href="mentores.html">Mentores</a>
-            <a href="mentorias.html">Minhas mentorias</a>
-            <a href="Chat.html">Conversas</a>
-            <a href="#como-funciona">Como funciona</a><a href="#sobre-nos">Sobre nós</a></nav>
-        <div class="menu-acesso" id="menu-visitante"><a href="entrar.html" class="botao contorno">Entrar</a><a href="cadastro_alunos.html"
-                class="botao vinho">Cadastrar-se</a></div>
-        <div class="menu-acesso" id="menu-conta" hidden>
-            <span class="saudacao-conta" id="saudacao-conta"></span>
-            <button type="button" id="sair-conta" class="botao contorno">Sair</button>
-        </div>
-    </header>
-    <p class="status-conta" id="status-conta" role="status"></p>
-    <main>
-        <section class="apresentacao" aria-labelledby="titulo-principal">
-            <div>
-                <h1 id="titulo-principal">A educação é a arma mais poderosa que você pode usar para mudar o mundo.</h1>
-                <p class="autoria">— Nelson Mandela, 2003</p>
-                <div class="acoes"><a href="cadastro_alunos.html" class="botao vinho">Quero aprender</a><a
-                        href="cadastro_mentores.html" class="botao amarelo">Quero ensinar</a></div>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a href="index.html" class="logo" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="Cursos.html">Cursos</a>
+                <a href="mentores.html">Mentores</a>
+                <a href="mentorias.html">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#sobre-nos">Sobre nós</a>
+            </nav>
+
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
             </div>
-            <div class="painel-logo" aria-hidden="true"><img src="assets/logo nexum.jpeg" alt="" width="340"
-                    height="275"></div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
+
+    <p class="status-conta" id="status-conta" role="status"></p>
+
+    <main id="conteudo-principal">
+        <section class="apresentacao" aria-labelledby="titulo-principal">
+            <div class="hero-texto">
+                <span class="selo-editorial">Mentorias voluntárias · PROA Transforme-se</span>
+                <h1 id="titulo-principal">A educação é a arma mais poderosa que você pode usar para mudar o mundo.</h1>
+                <p class="autoria">Nelson Mandela, 2003</p>
+                <p class="hero-subtitulo">Conectamos estudantes a mentores voluntários para tirar dúvidas, praticar exercícios e dar o próximo passo nos estudos — com acolhimento e segurança.</p>
+                <div class="acoes">
+                    <a href="cadastro_alunos.html" class="botao vinho">Quero aprender <span aria-hidden="true">→</span></a>
+                    <a href="cadastro_mentores.html" class="botao amarelo">Quero ensinar</a>
+                    <a href="mentores.html" class="botao contorno">Explorar mentores</a>
+                </div>
+                <div class="hero-metricas" aria-label="Destaques da plataforma">
+                    <div class="hero-metrica">
+                        <strong>14 disciplinas</strong>
+                        <span>Do Ensino Médio à programação</span>
+                    </div>
+                    <div class="hero-metrica">
+                        <strong>100% voluntário</strong>
+                        <span>Comunidade colaborativa e gratuita</span>
+                    </div>
+                    <div class="hero-metrica">
+                        <strong>Sessões de 30 min</strong>
+                        <span>Agenda em Brasília + Google Meet</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="painel-logo" aria-hidden="true">
+                <span class="painel-chip painel-chip-topo"><span class="painel-chip-dot"></span>Conexão por convite seguro</span>
+                <div class="painel-logo-emblema">
+                    <img src="assets/logo nexum.jpeg" alt="" width="340" height="275">
+                </div>
+                <span class="painel-chip painel-chip-base"><span class="painel-chip-dot"></span>Ninguém aprende sozinho</span>
+            </div>
         </section>
+
         <section class="faixa-mentor" aria-labelledby="titulo-mentor">
             <div class="faixa-conteudo">
                 <div>
+                    <span class="selo-editorial sobre-escuro">Voluntariado com impacto</span>
                     <h2 id="titulo-mentor">Deseja ser um mentor?</h2>
-                    <p>Compartilhe o que você sabe e ajude um estudante a seguir em frente.</p>
-                </div><a href="cadastro_mentores.html" class="botao amarelo">Seja mentor</a>
+                    <p>Compartilhe o que você sabe, apoie um estudante em sua jornada e transforme conhecimento em ponte.</p>
+                </div>
+                <a href="cadastro_mentores.html" class="botao amarelo">Seja mentor <span aria-hidden="true">→</span></a>
             </div>
         </section>
-        <section class="secao" id="cursos" aria-labelledby="titulo-cursos">
-            <h2 id="titulo-cursos">Cursos disponíveis</h2>
 
-            <p><a href="Cursos.html">Ver catálogo de cursos</a></p>
-            <div class="faixa-cursos" tabindex="0"
-                aria-label="Lista de cursos. Foque ou passe o mouse para pausar.">
+        <section class="secao-cursos-wrap" id="cursos" aria-labelledby="titulo-cursos">
+            <div class="secao-cursos-topo">
+                <div>
+                    <span class="selo-editorial">Catálogo de disciplinas</span>
+                    <h2 id="titulo-cursos">Cursos disponíveis</h2>
+                    <p>Clique em qualquer disciplina para buscar mentores disponíveis ou navegue pelo catálogo completo.</p>
+                </div>
+                <a href="Cursos.html" class="botao contorno">Ver catálogo completo <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="faixa-cursos" tabindex="0" aria-label="Lista de cursos. Foque ou passe o mouse para pausar.">
                 <div class="trilho-cursos">
-            <ul class="lista-cursos">
-                <li>Matemática</li>
-                <li>Física</li>
-                <li>Química</li>
-                <li>Biologia</li>
-                <li>Redação</li>
-                <li>Português</li>
-                <li>História</li>
-                <li>Programação</li>
-                <li>Inglês</li>
-                <li>Espanhol</li>
-                <li>Filosofia</li>
-                <li>Sociologia</li>
-                <li>Geografia</li>
-                <li>Artes</li>
-            </ul>
+                    <ul class="lista-cursos">
+                        <li><a href="mentores.html?materia=Matem%C3%A1tica">Matemática</a></li>
+                        <li><a href="mentores.html?materia=F%C3%ADsica">Física</a></li>
+                        <li><a href="mentores.html?materia=Qu%C3%ADmica">Química</a></li>
+                        <li><a href="mentores.html?materia=Biologia">Biologia</a></li>
+                        <li><a href="mentores.html?materia=Reda%C3%A7%C3%A3o">Redação</a></li>
+                        <li><a href="mentores.html?materia=Portugu%C3%AAs">Português</a></li>
+                        <li><a href="mentores.html?materia=Hist%C3%B3ria">História</a></li>
+                        <li><a href="mentores.html?materia=Programa%C3%A7%C3%A3o">Programação</a></li>
+                        <li><a href="mentores.html?materia=Ingl%C3%AAs">Inglês</a></li>
+                        <li><a href="mentores.html?materia=Espanhol">Espanhol</a></li>
+                        <li><a href="mentores.html?materia=Filosofia">Filosofia</a></li>
+                        <li><a href="mentores.html?materia=Sociologia">Sociologia</a></li>
+                        <li><a href="mentores.html?materia=Geografia">Geografia</a></li>
+                        <li><a href="mentores.html?materia=Artes">Artes</a></li>
+                    </ul>
 
-            <ul class="lista-cursos">
-                <li>Matemática</li>
-                <li>Física</li>
-                <li>Química</li>
-                <li>Biologia</li>
-                <li>Redação</li>
-                <li>Português</li>
-                <li>História</li>
-                <li>Programação</li>
-                <li>Inglês</li>
-                <li>Espanhol</li>
-                <li>Filosofia</li>
-                <li>Sociologia</li>
-                <li>Geografia</li>
-                <li>Artes</li>
-            </ul>
-        </div>
-    </div>
-</section>
+                    <ul class="lista-cursos" aria-hidden="true">
+                        <li><a href="mentores.html?materia=Matem%C3%A1tica" tabindex="-1">Matemática</a></li>
+                        <li><a href="mentores.html?materia=F%C3%ADsica" tabindex="-1">Física</a></li>
+                        <li><a href="mentores.html?materia=Qu%C3%ADmica" tabindex="-1">Química</a></li>
+                        <li><a href="mentores.html?materia=Biologia" tabindex="-1">Biologia</a></li>
+                        <li><a href="mentores.html?materia=Reda%C3%A7%C3%A3o" tabindex="-1">Redação</a></li>
+                        <li><a href="mentores.html?materia=Portugu%C3%AAs" tabindex="-1">Português</a></li>
+                        <li><a href="mentores.html?materia=Hist%C3%B3ria" tabindex="-1">História</a></li>
+                        <li><a href="mentores.html?materia=Programa%C3%A7%C3%A3o" tabindex="-1">Programação</a></li>
+                        <li><a href="mentores.html?materia=Ingl%C3%AAs" tabindex="-1">Inglês</a></li>
+                        <li><a href="mentores.html?materia=Espanhol" tabindex="-1">Espanhol</a></li>
+                        <li><a href="mentores.html?materia=Filosofia" tabindex="-1">Filosofia</a></li>
+                        <li><a href="mentores.html?materia=Sociologia" tabindex="-1">Sociologia</a></li>
+                        <li><a href="mentores.html?materia=Geografia" tabindex="-1">Geografia</a></li>
+                        <li><a href="mentores.html?materia=Artes" tabindex="-1">Artes</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section class="secao divisoria" id="mentores" aria-labelledby="titulo-mentores">
-            <h2 id="titulo-mentores">Mentores</h2>
-            <p>Conheça as áreas e biografias dos mentores. Se você já tem o e-mail de alguém, pode ir direto para Conversas.</p>
-            <div class="acoes">
-                <a href="mentores.html" class="botao vinho">Conhecer mentores</a>
-                <a href="Chat.html" class="botao contorno">Abrir conversas</a>
-                <a href="cadastro_mentores.html" class="botao contorno">Quero ser mentor</a>
+            <div class="mentores-destaque-grid">
+                <div>
+                    <span class="selo-editorial">Rede de apoio</span>
+                    <h2 id="titulo-mentores">Mentores prontos para caminhar com você</h2>
+                    <p>Conheça as áreas e biografias dos mentores aprovados, escolha um horário disponível ou abra Conversas para alinhar os detalhes da sua sessão.</p>
+                    <div class="acoes">
+                        <a href="mentores.html" class="botao vinho">Conhecer mentores <span aria-hidden="true">→</span></a>
+                        <a href="Chat.html" class="botao contorno">Abrir conversas</a>
+                        <a href="cadastro_mentores.html" class="botao contorno">Quero ser mentor</a>
+                    </div>
+                </div>
+
+                <div class="pilares-mentoria">
+                    <div class="pilar-item">
+                        <div class="pilar-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        </div>
+                        <div>
+                            <h3>Agendamento transparente</h3>
+                            <p>Veja horários de 30 minutos no fuso de Brasília e acompanhe cada pedido em Minhas mentorias.</p>
+                        </div>
+                    </div>
+                    <div class="pilar-item">
+                        <div class="pilar-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <h3>Chat com consentimento e proteção</h3>
+                            <p>Nenhuma conversa abre sem aceite prévio. Controles simples de bloqueio e denúncia integrados.</p>
+                        </div>
+                    </div>
+                    <div class="pilar-item">
+                        <div class="pilar-icone" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <h3>Apoio feito sob medida</h3>
+                            <p>Encontre pessoas com didática compatível com a sua para destravar dúvidas reais de estudo.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
         <section class="secao divisoria" id="como-funciona" aria-labelledby="titulo-etapas">
-            <h2 id="titulo-etapas">Como funciona</h2>
-            <p>Seu próximo passo começa com uma conexão.</p>
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="selo-editorial">Passo a passo</span>
+                    <h2 id="titulo-etapas">Como funciona</h2>
+                    <p>Seu próximo passo começa com uma conexão simples e organizada.</p>
+                </div>
+            </div>
+
             <div class="etapas">
-                <article><span>01</span>
+                <article>
+                    <span class="etapa-numero">01</span>
                     <h3>Crie seu perfil</h3>
-                    <p>Conte seus interesses e o que você quer aprender.</p>
+                    <p>Cadastre-se como estudante ou mentor voluntário, informe suas áreas de interesse e disponibilidade.</p>
                 </article>
-                <article><span>02</span>
+                <article>
+                    <span class="etapa-numero">02</span>
                     <h3>Encontre um mentor</h3>
-                    <p>Conheça pessoas dispostas a compartilhar conhecimento.</p>
+                    <p>Filtre por disciplina ou data, conheça a forma de ensinar de cada perfil e solicite um horário.</p>
                 </article>
-                <article><span>03</span>
+                <article>
+                    <span class="etapa-numero">03</span>
                     <h3>Aprenda junto</h3>
-                    <p>Esclareça dúvidas e avance nos estudos com orientação.</p>
+                    <p>Converse com segurança na plataforma, receba o link do Google Meet e evolua nos estudos.</p>
                 </article>
             </div>
         </section>
+
         <section class="secao divisoria" id="sobre-nos" aria-labelledby="titulo-sobre">
-            <h2 id="titulo-sobre">Ninguém aprende sozinho.</h2>
-            <p>A Nexum aproxima estudantes e mentores voluntários para esclarecer dúvidas, trocar experiências e ampliar
-                o acesso ao conhecimento.</p>
+            <div class="sobre-card">
+                <div>
+                    <span class="selo-editorial">Nosso propósito</span>
+                    <h2 id="titulo-sobre">Ninguém aprende sozinho.</h2>
+                    <p>A Nexum nasceu como Projeto Integrador no programa PROA Transforme-se para aproximar estudantes e mentores voluntários, esclarecer dúvidas, trocar experiências e ampliar o acesso ao conhecimento.</p>
+                </div>
+                <div class="sobre-valores" aria-label="Valores da Nexum">
+                    <span>Aprendizagem colaborativa</span>
+                    <span>Acesso gratuito</span>
+                    <span>Respeito e privacidade</span>
+                    <span>Comunidade ativa</span>
+                </div>
+            </div>
         </section>
+
         <section class="secao divisoria feedback" id="enviar-feedback" aria-labelledby="titulo-feedback">
-            <h2 id="titulo-feedback">Envie seu feedback</h2>
-            <form action="/api/feedback" method="POST"><label for="name">Nome</label><input type="text" id="name"
-                    name="name" autocomplete="name" required><label for="email">E-mail</label><input type="email"
-                    id="email" name="email" autocomplete="email" required><label for="message">Mensagem</label><textarea
-                    id="message" name="message" rows="5" required></textarea><button type="submit"
-                    class="botao vinho">Enviar feedback</button></form>
+            <div class="feedback-grid">
+                <div class="feedback-intro">
+                    <span class="selo-editorial">Escuta ativa</span>
+                    <h2 id="titulo-feedback">Envie seu feedback</h2>
+                    <p>Sua sugestão ajuda a melhorar a experiência de estudantes e mentores na Nexum. Para relatos mais detalhados ou avaliação completa, acesse nossa Central de Feedback.</p>
+                    <div class="feedback-links">
+                        <a href="feedback.html" class="botao contorno pequeno">Abrir Central de Feedback</a>
+                        <a href="simulador_agenda.html" class="botao contorno pequeno">Falar com a equipe</a>
+                    </div>
+                </div>
+
+                <div class="feedback-card">
+                    <form id="home-feedback-form" data-static-form="feedback" data-status-target="home-feedback-status">
+                        <div class="campo-duplo">
+                            <div class="campo">
+                                <label for="name">Nome</label>
+                                <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" required>
+                            </div>
+                            <div class="campo">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Conte sua ideia, elogio ou ponto de melhoria..." required></textarea>
+                        </div>
+                        <button type="submit" class="botao vinho">Enviar feedback <span aria-hidden="true">→</span></button>
+                        <p id="home-feedback-status" class="aviso-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
         </section>
     </main>
-    <footer class="rodape rodape-institucional">
-        <div>
-            <strong>Nexum</strong>
-            <p>Ninguém aprende sozinho.</p>
+
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                        <li><a href="#como-funciona">Como funciona</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="#sobre-nos">Sobre a Nexum</a></li>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
         </div>
-        <nav aria-label="Navegação do rodapé">
-            <div>
-                <h2>Conheça</h2>
-                <ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#sobre-nos">Sobre a Nexum</a></li></ul>
-            </div>
-            <div>
-                <h2>Participe</h2>
-                <ul><li><a href="cadastro_alunos.html">Quero aprender</a></li><li><a href="cadastro_mentores.html">Quero ensinar</a></li></ul>
-            </div>
-            <div>
-                <h2>Feedback</h2>
-                <ul><li><a href="#enviar-feedback">Enviar sugestão</a></li><li><a href="feedback.html">Página de feedback</a></li></ul>
-            </div>
-        </nav>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
     </footer>
+
     <script type="module" src="./home-session.js"></script>
+    <script type="module" src="./form-feedback.js"></script>
 </body>
 
 </html>

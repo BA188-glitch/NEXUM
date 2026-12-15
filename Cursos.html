@@ -3,37 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cursos disponíveis | Nexum</title>
-    <meta name="description" content="Explore as disciplinas do catálogo da Nexum e saiba como conversar com um mentor.">
-    <link rel="stylesheet" href="home.css">
+    <title>Cursos disponíveis | NEXUM</title>
+    <meta name="description" content="Explore as 14 disciplinas do catálogo da Nexum e encontre mentores voluntários por matéria.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="cursos.css">
 </head>
 <body>
-    <header class="cabecalho catalogo-cabecalho">
-        <a class="logo" href="index.html" aria-label="Nexum, início">
-            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span>
-        </a>
-        <nav class="menu-principal" aria-label="Menu principal">
-            <a href="index.html">Início</a>
-            <a href="Cursos.html" aria-current="page">Cursos</a>
-            <a href="mentores.html">Mentores</a>
-            <a href="mentorias.html">Minhas mentorias</a>
-            <a href="Chat.html">Conversas</a>
-        </nav>
-    </header>
+    <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
+
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a class="logo" href="index.html" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="Cursos.html" aria-current="page">Cursos</a>
+                <a href="mentores.html">Mentores</a>
+                <a href="mentorias.html">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+            </nav>
+
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
+            </div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
+
+    <p class="status-conta" id="status-conta" role="status"></p>
 
     <main class="catalogo" id="catalogo">
         <section class="catalogo-abertura" aria-labelledby="catalogo-titulo">
-            <p class="catalogo-selo">NEXUM / CATÁLOGO</p>
+            <span class="selo-editorial sobre-escuro">Nexum · Catálogo</span>
             <h1 id="catalogo-titulo">Cursos disponíveis</h1>
-            <p>Explore as 14 disciplinas por área de interesse. Quando quiser tirar uma dúvida, veja como conversar com um mentor.</p>
-            <nav aria-label="Áreas do catálogo" class="catalogo-areas">
-                <a href="#exatas">Exatas e tecnologia</a>
-                <a href="#natureza">Ciências da natureza</a>
-                <a href="#linguagens">Linguagens e artes</a>
-                <a href="#humanas">Ciências humanas</a>
-            </nav>
+            <p>Explore as 14 disciplinas organizadas por área do conhecimento. Selecione uma matéria para ir direto aos mentores daquela área.</p>
+
+            <div class="catalogo-filtros-barra">
+                <nav aria-label="Áreas do catálogo" class="catalogo-areas">
+                    <a href="#exatas">Exatas e tecnologia</a>
+                    <a href="#natureza">Ciências da natureza</a>
+                    <a href="#linguagens">Linguagens e artes</a>
+                    <a href="#humanas">Ciências humanas</a>
+                </nav>
+
+                <div class="catalogo-busca">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="search" id="busca-cursos" aria-label="Filtrar disciplinas" placeholder="Buscar disciplina...">
+                </div>
+            </div>
         </section>
+
+        <p id="catalogo-vazio" class="catalogo-vazio" hidden>Nenhuma disciplina encontrada para essa busca. Tente outro termo.</p>
 
         <section class="catalogo-area" id="exatas" aria-labelledby="exatas-titulo">
             <div class="catalogo-area-titulo">
@@ -41,9 +76,9 @@
                 <h2 id="exatas-titulo">Exatas e tecnologia</h2>
             </div>
             <ul class="catalogo-grade">
-                <li><h3>Matemática</h3><p>Álgebra, geometria e resolução de problemas.</p></li>
-                <li><h3>Física</h3><p>Movimento, energia e fenômenos do cotidiano.</p></li>
-                <li><h3>Programação</h3><p>Lógica, algoritmos e primeiros projetos.</p></li>
+                <li data-curso="matematica algebra geometria resolucao problemas"><a class="curso-card" href="mentores.html?materia=Matem%C3%A1tica"><div><h3>Matemática</h3><p>Álgebra, geometria, funções e resolução de problemas passo a passo.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="fisica movimento energia fenomenos mecanica eletricidade"><a class="curso-card" href="mentores.html?materia=F%C3%ADsica"><div><h3>Física</h3><p>Movimento, energia, leis da natureza e fenômenos do cotidiano.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="programacao logica algoritmos codigo projetos tecnologia"><a class="curso-card" href="mentores.html?materia=Programa%C3%A7%C3%A3o"><div><h3>Programação</h3><p>Lógica de programação, algoritmos e construção dos primeiros projetos.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
             </ul>
         </section>
 
@@ -53,8 +88,8 @@
                 <h2 id="natureza-titulo">Ciências da natureza</h2>
             </div>
             <ul class="catalogo-grade">
-                <li><h3>Química</h3><p>Matéria, ligações e reações químicas.</p></li>
-                <li><h3>Biologia</h3><p>Células, genética e vida nos ecossistemas.</p></li>
+                <li data-curso="quimica materia ligacoes reacoes tabela periodica"><a class="curso-card" href="mentores.html?materia=Qu%C3%ADmica"><div><h3>Química</h3><p>Matéria, ligações químicas, estequiometria e reações do dia a dia.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="biologia celulas genetica ecossistemas vida corpo humano"><a class="curso-card" href="mentores.html?materia=Biologia"><div><h3>Biologia</h3><p>Células, genética, ecologia e o funcionamento da vida nos ecossistemas.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
             </ul>
         </section>
 
@@ -64,11 +99,11 @@
                 <h2 id="linguagens-titulo">Linguagens e artes</h2>
             </div>
             <ul class="catalogo-grade">
-                <li><h3>Português</h3><p>Interpretação de textos, gramática e uso da língua.</p></li>
-                <li><h3>Redação</h3><p>Estrutura do texto e construção de argumentos.</p></li>
-                <li><h3>Inglês</h3><p>Vocabulário, leitura e conversação.</p></li>
-                <li><h3>Espanhol</h3><p>Expressões do dia a dia e compreensão de textos.</p></li>
-                <li><h3>Artes</h3><p>Linguagens artísticas e leitura de imagens.</p></li>
+                <li data-curso="portugues interpretacao textos gramatica lingua"><a class="curso-card" href="mentores.html?materia=Portugu%C3%AAs"><div><h3>Português</h3><p>Interpretação de textos, gramática aplicada e domínio da língua.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="redacao texto argumentos enem dissertacao escrita"><a class="curso-card" href="mentores.html?materia=Reda%C3%A7%C3%A3o"><div><h3>Redação</h3><p>Estrutura dissertativa, repertório e construção clara de argumentos.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="ingles vocabulario leitura conversacao idioma"><a class="curso-card" href="mentores.html?materia=Ingl%C3%AAs"><div><h3>Inglês</h3><p>Vocabulário, compreensão de textos e prática de conversação.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="espanhol expressoes leitura idioma conversacao"><a class="curso-card" href="mentores.html?materia=Espanhol"><div><h3>Espanhol</h3><p>Expressões cotidianas, gramática essencial e leitura interpretativa.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="artes linguagens artisticas leitura imagens cultura"><a class="curso-card" href="mentores.html?materia=Artes"><div><h3>Artes</h3><p>Linguagens artísticas, história da arte e leitura crítica de imagens.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
             </ul>
         </section>
 
@@ -78,25 +113,87 @@
                 <h2 id="humanas-titulo">Ciências humanas</h2>
             </div>
             <ul class="catalogo-grade">
-                <li><h3>História</h3><p>Acontecimentos e transformações ao longo do tempo.</p></li>
-                <li><h3>Geografia</h3><p>Território, sociedade e meio ambiente.</p></li>
-                <li><h3>Filosofia</h3><p>Ideias, ética e fundamentos da argumentação.</p></li>
-                <li><h3>Sociologia</h3><p>Cultura, relações sociais e cidadania.</p></li>
+                <li data-curso="historia acontecimentos transformacoes brasil mundo"><a class="curso-card" href="mentores.html?materia=Hist%C3%B3ria"><div><h3>História</h3><p>Acontecimentos históricos, contexto e transformações ao longo do tempo.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="geografia territorio sociedade meio ambiente geopolitica"><a class="curso-card" href="mentores.html?materia=Geografia"><div><h3>Geografia</h3><p>Território, sociedade, geopolítica e questões ambientais atuais.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="filosofia ideias etica argumentacao pensamento"><a class="curso-card" href="mentores.html?materia=Filosofia"><div><h3>Filosofia</h3><p>História das ideias, ética, lógica e fundamentos da argumentação.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
+                <li data-curso="sociologia cultura relacoes sociais cidadania"><a class="curso-card" href="mentores.html?materia=Sociologia"><div><h3>Sociologia</h3><p>Cultura, estrutura social, direitos e exercício da cidadania.</p></div><span class="curso-card-cta">Ver mentores <span aria-hidden="true">→</span></span></a></li>
             </ul>
         </section>
 
         <section class="catalogo-proximo" aria-labelledby="catalogo-proximo-titulo">
             <div>
                 <h2 id="catalogo-proximo-titulo">Já sabe o que quer estudar?</h2>
-                <p>Explore as áreas de mentoria e conheça os perfis antes de iniciar uma conversa.</p>
+                <p>Explore o diretório de mentores aprovados, veja os horários disponíveis e solicite sua mentoria.</p>
             </div>
-            <a class="botao amarelo" href="mentores.html">Conhecer mentores</a>
+            <a class="botao amarelo" href="mentores.html">Conhecer mentores <span aria-hidden="true">→</span></a>
         </section>
     </main>
 
-    <footer class="catalogo-rodape">
-        <a href="index.html">Voltar ao início</a>
-        <a href="#catalogo">Voltar ao topo do catálogo</a>
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                        <li><a href="#catalogo">Voltar ao topo</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
     </footer>
+
+    <script type="module" src="./home-session.js"></script>
+    <script>
+        const busca = document.getElementById("busca-cursos");
+        const vazio = document.getElementById("catalogo-vazio");
+        const areas = Array.from(document.querySelectorAll(".catalogo-area"));
+        const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+        busca?.addEventListener("input", () => {
+            const termo = normalize(busca.value);
+            let total = 0;
+            for (const area of areas) {
+                let visiveis = 0;
+                for (const item of area.querySelectorAll("li[data-curso]")) {
+                    const match = !termo || normalize(item.textContent + " " + (item.dataset.curso || "")).includes(termo);
+                    item.hidden = !match;
+                    if (match) visiveis++;
+                }
+                area.hidden = visiveis === 0;
+                total += visiveis;
+            }
+            if (vazio) vazio.hidden = total > 0;
+        });
+    </script>
 </body>
 </html>

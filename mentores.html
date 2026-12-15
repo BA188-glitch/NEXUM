@@ -3,128 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conheça os mentores | Nexum</title>
-    <meta name="description" content="Conheça o espaço de perfis, biografias e áreas de mentoria da Nexum.">
-    <link rel="stylesheet" href="home.css">
+    <title>Conheça os mentores | NEXUM</title>
+    <meta name="description" content="Conheça os perfis, biografias, áreas de apoio e horários disponíveis dos mentores voluntários da Nexum.">
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="mentores.css">
     <link rel="stylesheet" href="mentorias.css">
+    <script type="module" src="home-session.js"></script>
     <script type="module" src="mentorias.js"></script>
 </head>
 <body>
-    <header class="cabecalho mentores-cabecalho">
-        <a class="logo" href="index.html" aria-label="Nexum, início">
-            <img src="assets/logo nexum.jpeg" alt="" width="44" height="44"><span>nexum</span>
-        </a>
-        <nav class="menu-principal" aria-label="Menu principal">
-            <a href="index.html">Início</a>
-            <a href="Cursos.html">Cursos</a>
-            <a href="mentores.html" aria-current="page">Mentores</a>
-            <a href="mentorias.html">Minhas mentorias</a>
-            <a href="Chat.html">Conversas</a>
-        </nav>
-    </header>
+    <a class="skip-link" href="#perfis">Ir para os perfis de mentores</a>
+
+    <div class="site-header-wrap">
+        <header class="cabecalho">
+            <a class="logo" href="index.html" aria-label="Nexum, início">
+                <img src="assets/logo nexum.jpeg" alt="" width="40" height="40">
+                <span>nexum</span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="Cursos.html">Cursos</a>
+                <a href="mentores.html" aria-current="page">Mentores</a>
+                <a href="mentorias.html">Minhas mentorias</a>
+                <a href="Chat.html">Conversas</a>
+            </nav>
+
+            <div class="menu-acesso" id="menu-visitante">
+                <a href="entrar.html" class="botao contorno pequeno">Entrar</a>
+                <a href="cadastro_alunos.html" class="botao vinho pequeno">Cadastrar-se</a>
+            </div>
+            <div class="menu-acesso" id="menu-conta" hidden>
+                <span class="saudacao-conta" id="saudacao-conta"></span>
+                <button type="button" id="sair-conta" class="botao contorno pequeno">Sair</button>
+            </div>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </header>
+    </div>
+
+    <p class="status-conta" id="status-conta" role="status"></p>
+
     <main class="mentores-pagina">
         <section class="mentores-abertura" aria-labelledby="mentores-titulo">
-            <p class="mentores-selo">NEXUM / MENTORIA</p>
+            <span class="selo-editorial sobre-escuro">Nexum · Mentoria</span>
             <h1 id="mentores-titulo">Conheça os mentores</h1>
-            <p>Veja as áreas de apoio e como cada mentor prefere ensinar antes de começar uma conversa.</p>
-            <a class="botao amarelo" href="#perfis">Ver perfis</a>
+            <p>Filtre por disciplina ou data, conheça a abordagem de ensino de cada mentor aprovado e solicite seu horário em poucos cliques.</p>
+            <a class="botao amarelo" href="#perfis">Explorar perfis <span aria-hidden="true">↓</span></a>
         </section>
+
         <section class="mentores-lista" id="perfis" aria-labelledby="perfis-titulo">
             <h2 id="perfis-titulo">Perfis de mentoria</h2>
+
             <form class="agenda-fields" id="mentor-search">
-                <label for="mentor-filter-subject">Matéria<select id="mentor-filter-subject"><option value="">Todas as matérias</option></select></label>
-                <label for="mentor-filter-date">Data (opcional)<input id="mentor-filter-date" type="date"></label>
+                <label for="mentor-filter-subject">
+                    Matéria
+                    <select id="mentor-filter-subject"><option value="">Todas as matérias</option></select>
+                </label>
+                <label for="mentor-filter-date">
+                    Data (opcional)
+                    <input id="mentor-filter-date" type="date">
+                </label>
                 <button class="botao vinho" type="submit">Buscar mentores</button>
             </form>
+
             <p class="agenda-status" id="mentor-result-status" role="status">Carregando perfis aprovados...</p>
             <div class="agenda-cards" id="mentor-results"></div>
+
             <div id="mentor-example-profiles" hidden>
-            <p class="mentores-aviso">Prévia do diretório: os nomes, as biografias e os retratos abaixo são fictícios. Estes perfis não recebem mensagens.</p>
-            <ul class="mentores-grade" role="list">
-                <li>
-                    <article class="mentor-card" aria-labelledby="mentor-exemplo-1">
-                        <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <rect width="220" height="120" fill="#efd5de"/>
-                            <circle cx="110" cy="61" r="49" fill="#fcf2dd"/>
-                            <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#782e53"/>
-                            <path d="M99 78h22v19H99Z" fill="#986345"/>
-                            <ellipse cx="110" cy="60" rx="33" ry="37" fill="#986345"/>
-                            <path d="M75 71C57 43 74 19 107 17c35-3 55 20 48 56l-9 14-5-32c-20 1-38-5-49-16-2 13-7 23-17 32Z" fill="#4d2638"/>
-                            <circle cx="98" cy="62" r="2.3" fill="#4d2638"/><circle cx="122" cy="62" r="2.3" fill="#4d2638"/>
-                            <path d="M105 76q5 4 10 0" fill="none" stroke="#4d2638" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                        <div class="mentor-card-conteudo">
-                            <p class="mentor-card-area">Linguagens · Perfil de exemplo</p>
-                            <h3 id="mentor-exemplo-1">Lia</h3>
-                            <p>Gosto de começar a mentoria por um texto curto. A gente lê junto, discute as ideias e reescreve um trecho pra ganhar confiança.</p>
-                            <ul class="mentor-tags" aria-label="Áreas de apoio">
-                                <li>Português</li>
-                                <li>Redação</li>
-                            </ul>
-                        </div>
-                    </article>
-                </li>
-                <li>
-                    <article class="mentor-card" aria-labelledby="mentor-exemplo-2">
-                        <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <rect width="220" height="120" fill="#f5dfae"/>
-                            <circle cx="110" cy="61" r="49" fill="#fff1ce"/>
-                            <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#591d3b"/>
-                            <path d="M99 78h22v19H99Z" fill="#ba825e"/>
-                            <ellipse cx="110" cy="60" rx="33" ry="37" fill="#ba825e"/>
-                            <path d="M72 60c-4-27 14-44 43-44 30 0 45 16 41 42-10-3-17-9-22-18-15 10-36 14-58 15l-4 5Z" fill="#422f28"/>
-                            <circle cx="98" cy="62" r="2.3" fill="#422f28"/><circle cx="122" cy="62" r="2.3" fill="#422f28"/>
-                            <path d="M105 76q5 4 10 0" fill="none" stroke="#422f28" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                        <div class="mentor-card-conteudo">
-                            <p class="mentor-card-area">Exatas · Perfil de exemplo</p>
-                            <h3 id="mentor-exemplo-2">Rafael</h3>
-                            <p>Minha ideia é trazer os problemas pro cotidiano. Uma conta de energia ou o tempo de uma volta na pista já viram bons exemplos.</p>
-                            <ul class="mentor-tags" aria-label="Áreas de apoio">
-                                <li>Matemática</li>
-                                <li>Física</li>
-                            </ul>
-                        </div>
-                    </article>
-                </li>
-                <li>
-                    <article class="mentor-card" aria-labelledby="mentor-exemplo-3">
-                        <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <rect width="220" height="120" fill="#cce5dc"/>
-                            <circle cx="110" cy="61" r="49" fill="#e4f4ec"/>
-                            <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#2d635e"/>
-                            <path d="M99 78h22v19H99Z" fill="#895039"/>
-                            <ellipse cx="110" cy="60" rx="33" ry="37" fill="#895039"/>
-                            <path d="M69 73c-15-30 5-58 42-59 40-2 58 26 47 62l-13 21-1-43c-12 3-23 1-31-8-9 10-22 16-39 16l-5 11Z" fill="#2b2028"/>
-                            <circle cx="98" cy="62" r="2.3" fill="#2b2028"/><circle cx="122" cy="62" r="2.3" fill="#2b2028"/>
-                            <path d="M105 76q5 4 10 0" fill="none" stroke="#2b2028" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                        <div class="mentor-card-conteudo">
-                            <p class="mentor-card-area">Tecnologia · Perfil de exemplo</p>
-                            <h3 id="mentor-exemplo-3">Camila</h3>
-                            <p>Aprender a programar fica mais leve com projetos pequenos. A gente pode começar com uma página simples e ir entendendo cada parte.</p>
-                            <ul class="mentor-tags" aria-label="Áreas de apoio">
-                                <li>Programação</li>
-                                <li>Lógica</li>
-                            </ul>
-                        </div>
-                    </article>
-                </li>
-            </ul>
+                <p class="mentores-aviso">Prévia do diretório: os nomes, as biografias e os retratos abaixo são exemplos ilustrativos e não recebem mensagens.</p>
+                <ul class="mentores-grade" role="list">
+                    <li>
+                        <article class="mentor-card" aria-labelledby="mentor-exemplo-1">
+                            <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="220" height="120" fill="#efd5de"/>
+                                <circle cx="110" cy="61" r="49" fill="#fcf2dd"/>
+                                <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#782e53"/>
+                                <path d="M99 78h22v19H99Z" fill="#986345"/>
+                                <ellipse cx="110" cy="60" rx="33" ry="37" fill="#986345"/>
+                                <path d="M75 71C57 43 74 19 107 17c35-3 55 20 48 56l-9 14-5-32c-20 1-38-5-49-16-2 13-7 23-17 32Z" fill="#4d2638"/>
+                                <circle cx="98" cy="62" r="2.3" fill="#4d2638"/><circle cx="122" cy="62" r="2.3" fill="#4d2638"/>
+                                <path d="M105 76q5 4 10 0" fill="none" stroke="#4d2638" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <div class="mentor-card-conteudo">
+                                <p class="mentor-card-area">Linguagens · Exemplo</p>
+                                <h3 id="mentor-exemplo-1">Lia</h3>
+                                <p>Gosto de começar a mentoria por um texto curto. A gente lê junto, discute as ideias e reescreve um trecho pra ganhar confiança.</p>
+                                <ul class="mentor-tags" aria-label="Áreas de apoio">
+                                    <li>Português</li>
+                                    <li>Redação</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="mentor-card" aria-labelledby="mentor-exemplo-2">
+                            <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="220" height="120" fill="#f5dfae"/>
+                                <circle cx="110" cy="61" r="49" fill="#fff1ce"/>
+                                <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#591d3b"/>
+                                <path d="M99 78h22v19H99Z" fill="#ba825e"/>
+                                <ellipse cx="110" cy="60" rx="33" ry="37" fill="#ba825e"/>
+                                <path d="M72 60c-4-27 14-44 43-44 30 0 45 16 41 42-10-3-17-9-22-18-15 10-36 14-58 15l-4 5Z" fill="#422f28"/>
+                                <circle cx="98" cy="62" r="2.3" fill="#422f28"/><circle cx="122" cy="62" r="2.3" fill="#422f28"/>
+                                <path d="M105 76q5 4 10 0" fill="none" stroke="#422f28" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <div class="mentor-card-conteudo">
+                                <p class="mentor-card-area">Exatas · Exemplo</p>
+                                <h3 id="mentor-exemplo-2">Rafael</h3>
+                                <p>Minha ideia é trazer os problemas pro cotidiano. Uma conta de energia ou o tempo de uma volta na pista já viram bons exemplos.</p>
+                                <ul class="mentor-tags" aria-label="Áreas de apoio">
+                                    <li>Matemática</li>
+                                    <li>Física</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="mentor-card" aria-labelledby="mentor-exemplo-3">
+                            <svg class="mentor-retrato" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="220" height="120" fill="#cce5dc"/>
+                                <circle cx="110" cy="61" r="49" fill="#e4f4ec"/>
+                                <path d="M54 120c4-25 24-40 56-40s52 15 56 40Z" fill="#2d635e"/>
+                                <path d="M99 78h22v19H99Z" fill="#895039"/>
+                                <ellipse cx="110" cy="60" rx="33" ry="37" fill="#895039"/>
+                                <path d="M69 73c-15-30 5-58 42-59 40-2 58 26 47 62l-13 21-1-43c-12 3-23 1-31-8-9 10-22 16-39 16l-5 11Z" fill="#2b2028"/>
+                                <circle cx="98" cy="62" r="2.3" fill="#2b2028"/><circle cx="122" cy="62" r="2.3" fill="#2b2028"/>
+                                <path d="M105 76q5 4 10 0" fill="none" stroke="#2b2028" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <div class="mentor-card-conteudo">
+                                <p class="mentor-card-area">Tecnologia · Exemplo</p>
+                                <h3 id="mentor-exemplo-3">Camila</h3>
+                                <p>Aprender a programar fica mais leve com projetos pequenos. A gente pode começar com uma página simples e ir entendendo cada parte.</p>
+                                <ul class="mentor-tags" aria-label="Áreas de apoio">
+                                    <li>Programação</li>
+                                    <li>Lógica</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
             </div>
         </section>
+
         <section class="mentores-proximo" aria-labelledby="mentores-proximo-titulo">
             <div>
                 <h2 id="mentores-proximo-titulo">Já tem o e-mail do seu mentor?</h2>
-                <p>Abra Conversas e use o e-mail que a pessoa compartilhou com você.</p>
+                <p>Abra Conversas e envie um convite usando o e-mail que a pessoa compartilhou com você.</p>
             </div>
             <div class="mentores-acoes">
-                <a class="botao vinho" href="Chat.html">Abrir conversas</a>
+                <a class="botao vinho" href="Chat.html">Abrir conversas <span aria-hidden="true">→</span></a>
                 <a class="botao contorno" href="cadastro_mentores.html">Quero ser mentor</a>
             </div>
         </section>
     </main>
-    <footer class="mentores-rodape"><a href="index.html">Voltar ao início</a></footer>
+
+    <footer class="rodape-institucional">
+        <div class="rodape-grade">
+            <div class="rodape-marca">
+                <a href="index.html" class="rodape-logo" aria-label="Nexum, início">
+                    <span class="rodape-logo-badge"><img src="assets/logo nexum.jpeg" alt="" width="32" height="32"></span>
+                    <span>nexum</span>
+                </a>
+                <p>Ninguém aprende sozinho. Plataforma de mentorias voluntárias criada no programa PROA Transforme-se.</p>
+            </div>
+            <nav class="rodape-colunas" aria-label="Navegação do rodapé">
+                <div>
+                    <h2>Plataforma</h2>
+                    <ul>
+                        <li><a href="Cursos.html">Cursos disponíveis</a></li>
+                        <li><a href="mentores.html">Mentores</a></li>
+                        <li><a href="mentorias.html">Minhas mentorias</a></li>
+                        <li><a href="Chat.html">Conversas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Participe</h2>
+                    <ul>
+                        <li><a href="cadastro_alunos.html">Quero aprender</a></li>
+                        <li><a href="cadastro_mentores.html">Quero ensinar</a></li>
+                        <li><a href="entrar.html">Entrar na conta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Suporte</h2>
+                    <ul>
+                        <li><a href="feedback.html">Central de feedback</a></li>
+                        <li><a href="simulador_agenda.html">Contato</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>Nexum · Projeto Integrador PROA Transforme-se</span>
+            <span>Aprendizagem colaborativa e voluntária</span>
+        </div>
+    </footer>
 </body>
 </html>
