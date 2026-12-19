@@ -28,6 +28,29 @@
             <span class="identificador"><span class="connection-dot" aria-hidden="true"></span> NINGUÉM APRENDE SOZINHO</span>
             <h1>Conecte conhecimento.<br>Transforme seu futuro.</h1>
             <p>Encontre mentores voluntários para esclarecer dúvidas, compartilhar experiências e avançar nos seus estudos com acompanhamento próximo.</p>
+
+            <div class="trust-strip" aria-label="Destaques de acesso">
+                <span class="trust-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+                    </svg>
+                    Mentoria 100% voluntária
+                </span>
+                <span class="trust-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                    </svg>
+                    Senha ou link mágico
+                </span>
+                <span class="trust-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    Acesso protegido
+                </span>
+            </div>
+
             <div class="connection-art" aria-hidden="true">
                 <svg viewBox="0 0 480 150" fill="none">
                     <path d="M40 100C130 100 110 35 240 70S355 130 440 40"/>
@@ -43,50 +66,245 @@
         </aside>
 
         <section class="formulario-login" aria-labelledby="titulo-login">
-            <span class="form-eyebrow">BEM-VINDO DE VOLTA</span>
-            <h2 id="titulo-login">Entrar na Nexum</h2>
-            <p class="descricao">Acesse sua conta para continuar aprendendo ou mentorando na plataforma.</p>
+            <!-- Cartão de Sessão Ativa -->
+            <div id="sessao-ativa" class="sessao-ativa" hidden>
+                <span class="form-eyebrow">SESSÃO ATIVA</span>
+                <h2 class="sessao-titulo">Você já está conectado</h2>
+                <p class="descricao">Continue de onde parou ou encerre esta sessão para entrar com outra conta.</p>
 
-            <form id="form-login" method="post">
-                <div class="campo">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" autocomplete="username" placeholder="voce@exemplo.com" required>
-                </div>
-
-                <div class="campo">
-                    <label for="senha">Senha</label>
-                    <div class="campo-senha">
-                        <input type="password" id="senha" autocomplete="current-password" placeholder="Digite sua senha" required>
-                        <button type="button" id="mostrar-senha" aria-label="Mostrar senha" aria-controls="senha" aria-pressed="false">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                                <path id="risco-olho" d="M3 3L21 21" style="display:none"/>
-                            </svg>
-                        </button>
+                <div class="sessao-perfil">
+                    <div class="sessao-avatar" id="sessao-avatar" aria-hidden="true">NX</div>
+                    <div class="sessao-info">
+                        <strong id="sessao-nome">Conta Nexum</strong>
+                        <span id="sessao-email"></span>
+                        <span id="sessao-papel" class="sessao-papel" hidden></span>
                     </div>
                 </div>
 
-                <button class="recuperar" type="button" id="recuperar-senha">Esqueceu sua senha?</button>
+                <div class="sessao-acoes">
+                    <a class="botao vinho botao-entrar" href="index.html">
+                        <span>Continuar para o início</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a class="botao contorno sessao-btn-sec" href="mentorias.html">
+                        <span>Explorar mentorias</span>
+                    </a>
+                    <button type="button" class="sessao-sair" id="sair-sessao">
+                        <span class="btn-label">Sair desta conta</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
 
-                <button type="submit" class="botao vinho botao-entrar" disabled>
-                    <span>Entrar</span>
-                    <span aria-hidden="true">→</span>
-                </button>
+            <!-- Contêiner de Autenticação -->
+            <div id="auth-container">
+                <div id="cabecalho-auth">
+                    <span class="form-eyebrow">BEM-VINDO DE VOLTA</span>
+                    <h2 id="titulo-login">Entrar na Nexum</h2>
+                    <p class="descricao">Acesse sua conta para continuar aprendendo ou mentorando na plataforma.</p>
+                </div>
 
-                <button class="reenviar-confirmacao" type="button" id="reenviar-confirmacao" aria-describedby="login-status" disabled>
-                    Não recebeu o e-mail? Reenviar confirmação
-                </button>
+                <div id="auth-tabs" class="auth-tabs" role="tablist" aria-label="Método de acesso">
+                    <button type="button" id="tab-senha" class="auth-tab" role="tab" aria-selected="true" aria-controls="form-login" data-mode="password">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="10" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <span>Com senha</span>
+                    </button>
+                    <button type="button" id="tab-magico" class="auth-tab" role="tab" aria-selected="false" aria-controls="form-login" data-mode="magic">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                        </svg>
+                        <span>Link mágico</span>
+                    </button>
+                </div>
 
-                <p id="login-status" role="status" aria-live="polite">Carregando o login…</p>
+                <!-- Formulário Principal (Senha / Link Mágico) -->
+                <form id="form-login" method="post" novalidate>
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <div class="input-shell">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m3 7 9 6 9-6"/>
+                            </svg>
+                            <input type="email" id="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+                        </div>
+                        <span class="campo-erro" id="erro-email" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo" id="grupo-senha">
+                        <div class="campo-topo">
+                            <label for="senha">Senha</label>
+                            <button class="recuperar" type="button" id="recuperar-senha">Esqueceu sua senha?</button>
+                        </div>
+                        <div class="campo-senha input-shell">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <rect x="4" y="11" width="16" height="9" rx="2"/>
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                            </svg>
+                            <input type="password" id="senha" autocomplete="current-password" placeholder="Digite sua senha" required>
+                            <button type="button" id="mostrar-senha" class="btn-olho" aria-label="Mostrar senha" aria-controls="senha" aria-pressed="false">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path id="risco-olho" d="M3 3L21 21" style="display:none"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span id="aviso-capslock" class="aviso-capslock" hidden>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path d="m12 4-8 9h5v6h6v-6h5l-8-9Z"/>
+                            </svg>
+                            Caps Lock ativado
+                        </span>
+                        <span class="campo-erro" id="erro-senha" aria-live="polite"></span>
+                    </div>
+
+                    <div id="nota-magico" class="nota-magico" hidden>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                        </svg>
+                        <span>Enviaremos um link de uso único para seu e-mail. Clique nele para entrar sem precisar digitar senha.</span>
+                    </div>
+
+                    <button type="submit" class="botao vinho botao-entrar" disabled>
+                        <span class="btn-label" id="texto-botao-entrar">Entrar</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="reenviar-confirmacao" type="button" id="reenviar-confirmacao" aria-describedby="login-status" disabled>
+                        Não recebeu o e-mail? Reenviar confirmação
+                    </button>
+                </form>
+
+                <!-- Recuperação de Senha -->
+                <form id="form-recuperar" class="auth-subform" hidden novalidate>
+                    <button type="button" class="voltar-login" id="voltar-login">← Voltar ao login</button>
+                    <span class="form-eyebrow">RECUPERAÇÃO SEGURA</span>
+                    <h2 class="subform-titulo">Recuperar acesso</h2>
+                    <p class="descricao">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+
+                    <div class="campo">
+                        <label for="email-recuperar">E-mail cadastrado</label>
+                        <div class="input-shell">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m3 7 9 6 9-6"/>
+                            </svg>
+                            <input type="email" id="email-recuperar" autocomplete="email" placeholder="voce@exemplo.com" required>
+                        </div>
+                        <span class="campo-erro" id="erro-email-recuperar" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="botao vinho botao-entrar" id="enviar-recuperacao">
+                        <span class="btn-label">Enviar link de recuperação</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <!-- Definir Nova Senha (após link de recuperação) -->
+                <form id="form-nova-senha" class="auth-subform" hidden novalidate>
+                    <span class="form-eyebrow">NOVA SENHA</span>
+                    <h2 class="subform-titulo">Definir nova senha</h2>
+                    <p class="descricao">Escolha uma senha segura para proteger sua conta e voltar à plataforma.</p>
+
+                    <div class="campo">
+                        <label for="nova-senha">Nova senha</label>
+                        <div class="campo-senha input-shell">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <rect x="4" y="11" width="16" height="9" rx="2"/>
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                            </svg>
+                            <input type="password" id="nova-senha" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+                            <button type="button" id="mostrar-nova-senha" class="btn-olho" aria-label="Mostrar nova senha" aria-controls="nova-senha" aria-pressed="false">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path id="risco-olho-nova" d="M3 3L21 21" style="display:none"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span id="aviso-capslock-nova" class="aviso-capslock" hidden>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path d="m12 4-8 9h5v6h6v-6h5l-8-9Z"/>
+                            </svg>
+                            Caps Lock ativado
+                        </span>
+
+                        <div class="forca-senha" aria-live="polite">
+                            <div id="forca-barra" class="forca-barra" data-score="0" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <span id="forca-texto" class="forca-texto">Força da senha</span>
+                        </div>
+
+                        <ul class="requisitos-senha">
+                            <li id="req-tamanho" data-ok="false">8+ caracteres</li>
+                            <li id="req-caixa" data-ok="false">Maiúscula e minúscula</li>
+                            <li id="req-numero" data-ok="false">Número</li>
+                        </ul>
+                        <span class="campo-erro" id="erro-nova-senha" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmar-nova-senha">Confirmar nova senha</label>
+                        <div class="input-shell">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                            <input type="password" id="confirmar-nova-senha" autocomplete="new-password" placeholder="Repita a nova senha" required>
+                        </div>
+                        <span class="campo-erro" id="erro-confirmar-senha" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="botao vinho botao-entrar" id="salvar-nova-senha">
+                        <span class="btn-label">Salvar nova senha e entrar</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div id="login-status" role="status" aria-live="polite" data-tone="info">Carregando o login…</div>
                 <noscript>Ative o JavaScript para entrar com segurança.</noscript>
-            </form>
 
-            <p class="criar-conta">Não tem uma conta? <a href="cadastro_alunos.html">Cadastre-se como aluno</a></p>
+                <div class="onboarding-divider">
+                    <span>Ainda não tem conta?</span>
+                </div>
 
-            <div class="mentor-invite">
-                <span>Seu conhecimento faz a diferença.</span>
-                <a href="cadastro_mentores.html">Quero ser mentor voluntário <span aria-hidden="true">↗</span></a>
+                <div class="onboarding-cards">
+                    <a class="onboarding-card" href="cadastro_alunos.html">
+                        <span class="onboarding-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/>
+                                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+                            </svg>
+                        </span>
+                        <span class="onboarding-copy">
+                            <strong>Sou aluno</strong>
+                            <small>Encontre mentores e trilhas</small>
+                        </span>
+                        <span class="onboarding-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="onboarding-card onboarding-card-mentor" href="cadastro_mentores.html">
+                        <span class="onboarding-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="m19 8 2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <span class="onboarding-copy">
+                            <strong>Quero ser mentor</strong>
+                            <small>Compartilhe conhecimento</small>
+                        </span>
+                        <span class="onboarding-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
         </section>
     </main>
