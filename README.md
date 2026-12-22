@@ -2,29 +2,48 @@
 
 **Ninguém aprende sozinho.**
 
-O Nexum é um projeto desenvolvido por alunos do programa **PROA Transforme-se**, com o objetivo de criar uma plataforma que conecte estudantes a mentores voluntários, facilitando o acesso à orientação e ao compartilhamento de conhecimento.
+O Nexum é uma plataforma criada por uma equipe de seis alunos do programa **PROA Transforme-se**. O projeto conecta estudantes a mentores voluntários para facilitar o acesso à orientação e a troca de conhecimentos.
 
-A proposta é permitir que estudantes encontrem pessoas dispostas a ajudá-los em diferentes áreas de aprendizado, promovendo uma comunidade baseada na colaboração.
+[Conheça o Nexum](https://nexumeducations.netlify.app/)
 
-## Funcionalidades planejadas
+## O que já funciona
 
-- Cadastro e acesso de estudantes e mentores.
-- Busca de mentores por área de conhecimento.
-- Visualização de perfis e disponibilidade dos mentores.
-- Simulação de agendamento de mentorias.
-- Painéis para estudantes e mentores.
+- Cadastro e login de estudantes e mentores.
+- Busca de mentores por área de conhecimento e visualização de perfis e horários disponíveis.
+- Reserva de mentorias: o mentor abre um horário, o estudante envia um pedido e a reserva aparece como confirmada após o aceite.
+
+## O que está planejado
+
+- Evolução dos painéis de estudantes e mentores.
 - Avaliação das mentorias realizadas.
 
 ## Tecnologias
 
-O projeto será desenvolvido utilizando:
+- **HTML, CSS e JavaScript** para a interface.
+- **Supabase** para autenticação e banco de dados.
+- **Netlify** para hospedagem.
 
-- HTML
-- CSS
-- JavaScript
+# Nexum
 
-## Sobre o projeto
+**No one learns alone.**
 
-O Nexum está sendo desenvolvido por uma equipe de seis alunos do programa PROA Transforme-se.
+Nexum is a platform built by a team of six students in the **PROA Transforme-se** program. It connects students with volunteer mentors, making it easier to find guidance and share knowledge.
 
-O projeto busca facilitar o acesso à educação por meio de uma plataforma que conecta estudantes e mentores voluntários, incentivando a troca de conhecimentos e a aprendizagem colaborativa.
+[Visit Nexum](https://nexumeducations.netlify.app/)
+
+## Current features
+
+- Account registration and sign-in for students and mentors.
+- Mentor search by subject, with access to mentor profiles and available time slots.
+- Mentoring session booking: a mentor opens a time slot, a student requests it, and the booking is marked as confirmed once the mentor accepts.
+
+## Planned improvements
+
+- Improve the student and mentor dashboards.
+- Let students review completed mentoring sessions.
+
+## Tech stack
+
+- **HTML, CSS, and JavaScript** for the interface.
+- **Supabase** for authentication and the database.
+- **Netlify** for hosting.
